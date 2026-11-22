@@ -14,8 +14,8 @@ test('about menampilkan kabinet sonavara beserta visi dan misi', function () {
         ->assertSee('Visi')
         ->assertSee('Menjadikan Spin The Radio FM sebagai media kampus yang inovatif')
         ->assertSee('Misi')
-        ->assertSee('1. Menghadirkan program siaran dan konten digital')
-        ->assertSee('5. Menjunjung tinggi etika, integritas, disiplin');
+        ->assertSee('Menghadirkan program siaran dan konten digital')
+        ->assertSee('Menjunjung tinggi etika, integritas, disiplin');
 });
 
 test('about menampilkan sponsor dari assets uploads', function () {
@@ -111,4 +111,35 @@ test('about menandai nav about aktif', function () {
     $html = $this->get('/aboutus')->assertOk()->getContent();
 
     expect($html)->toMatch('/<a[^>]*href="[^"]*\/aboutus"[^>]*aria-current="page"/');
+});
+
+test('about memakai kartu tunggal dengan pil visi pink, pil misi sky, dan misi sebagai daftar bernomor', function () {
+    $html = $this->get('/aboutus')->assertOk()->getContent();
+
+    expect($html)
+        ->toContain('class="about-card"')
+        ->toContain('about-card__cover')
+        ->toMatch('/<h3 class="pill pill--pink about-tag[^"]*">Visi<\/h3>/')
+        ->toMatch('/<h3 class="pill pill--sky about-tag[^"]*">Misi<\/h3>/')
+        ->toContain('band--sky')
+        ->toContain('band--pink')
+        ->toMatch('/<ol class="about-card__list">(?:\s*<li>[^<]+<\/li>){5}\s*<\/ol>/')
+        ->not->toMatch('/<li>\d\. /');
+});
+
+test('about tidak lagi meratakan teks justify', function () {
+    expect(file_get_contents(public_path('assets/css/pages/about.css')))->not->toContain('justify');
+});
+
+test('logo sponsor bersifat dekoratif dan berada dalam kartu pada pita lavender', function () {
+    Sponsor::factory()->create(['image' => 'logo-satu.png']);
+
+    $html = $this->get('/aboutus')->assertOk()->getContent();
+
+    expect($html)
+        ->toContain('band--lav')
+        ->toContain('about-partners__item')
+        ->toContain('alt=""')
+        ->toContain('Logo bergulir otomatis ke kiri')
+        ->not->toContain('alt="Logo sponsor"');
 });

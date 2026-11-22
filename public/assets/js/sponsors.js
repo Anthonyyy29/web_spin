@@ -12,7 +12,7 @@ function logo_carouselInit() {
     $carousel.owlCarousel({
         dots: false,
         loop: true,
-        margin: 30,
+        margin: 24,
         stagePadding: 2,
         smartSpeed: 1000,
         autoplay: true,
