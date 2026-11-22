@@ -18,6 +18,10 @@ function fetchPodcastData(callback) {
 }
 
 $(document).ready(function () {
+    if (!$('#searchInput').length) {
+        return;
+    }
+
     fetchPodcastData(function () {
         $('#searchInput').on('input', function () {
             const value = $(this).val().toLowerCase();
