@@ -100,3 +100,19 @@ test('footer satu kolom di HP dan logo berupa potongan persegi panjang', functio
         ->toContain('col-lg-2 col-sm-4 col-12')
         ->toContain('col-lg-3 col-sm-8 col-12');
 });
+
+test('layout standalone menghilangkan navbar dan footer, bawaan tetap memuatnya', function () {
+    $default = (string) $this->blade('<x-layouts.public title="Uji">isi</x-layouts.public>');
+    expect($default)->toContain('<nav')->toContain('<footer')->toContain('searchpodcast.js');
+
+    $this->blade('<x-layouts.public title="Uji" :standalone="true">isi</x-layouts.public>')
+        ->assertSee('assets/css/spin.css', false)
+        ->assertSee('sweetalert2', false)
+        ->assertSee('isi')
+        ->assertDontSee('<nav', false)
+        ->assertDontSee('<footer', false);
+
+    $this->withSession(['error' => 'login gagal'])
+        ->blade('<x-layouts.public title="Uji" :standalone="true">isi</x-layouts.public>')
+        ->assertSee('login gagal');
+});

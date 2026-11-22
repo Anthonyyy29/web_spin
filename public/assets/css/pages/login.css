@@ -1,65 +1,72 @@
-/* Login: kartu form bergaya poster */
-.login-page { padding: 3rem 0 5rem; }
-.login-card {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2rem;
+/* Login: halaman mandiri (tanpa navbar/footer), pita maroon 8px, kartu krem sempit */
+.login-body { border-top: 8px solid var(--maroon); min-height: 100vh; }
+.login-page {
+    display: flex;
+    flex-direction: column;
     align-items: center;
-    max-width: 880px;
-    margin: 0 auto;
-    padding: 2rem;
-    border: 3px solid var(--ink);
-    border-radius: 6px;
-    box-shadow: 6px 6px 0 var(--ink);
-    background: var(--yellow);
+    padding: 6rem 1rem 2.5rem;
 }
-.login-card__logo img {
-    display: block;
+.login-card {
     width: 100%;
-    max-width: 320px;
-    height: auto;
-    margin: 0 auto;
-    border: 3px solid var(--ink);
-    border-radius: 6px;
-    box-shadow: 6px 6px 0 var(--ink);
-    background: var(--lav);
+    max-width: 440px;
+    padding: 2.1rem 2.1rem 2.25rem;
+    border: 2px solid var(--ink);
+    border-radius: 22px;
+    background: var(--cream);
+    color: var(--ink);
 }
-.login-card__form .sticker { margin-bottom: 1.25rem; }
+.login-card__logo { width: 220px; height: 150px; margin: 0 auto 1.5rem; border-radius: 14px; }
+.login-card__title {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.2;
+    text-align: center;
+    color: var(--maroon);
+}
+.login-card__subtitle { margin: .5rem 0 1.5rem; text-align: center; font-size: .875rem; }
 
-.login-form__group { margin-bottom: 1rem; }
-.login-card label { display: block; margin-bottom: .25rem; font-weight: 600; }
+.login-form__group { margin-bottom: 1.5rem; }
+.login-card label { display: block; margin-bottom: .4rem; font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
 .login-card input[type="text"],
 .login-card input[type="password"] {
     display: block;
     width: 100%;
-    min-height: 44px;
-    padding: .6rem .8rem;
+    min-height: 50px;
+    padding: .6rem 1rem;
     border: 3px solid var(--ink);
-    border-radius: 6px;
+    border-radius: 16px;
     background: var(--cream);
     color: var(--ink);
     font: inherit;
+    font-size: .875rem;
 }
 .login-card input[type="text"]:focus-visible,
 .login-card input[type="password"]:focus-visible {
-    outline: 3px solid var(--ink);
-    outline-offset: 3px;
-    box-shadow: 0 0 0 6px var(--pink);
+    outline: none;
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 4px var(--pink);
 }
-.login-form__submit { width: 100%; min-height: 44px; justify-content: center; }
-.login-form__home { margin: 1.25rem 0 0; text-align: center; }
+.login-form__submit { width: 100%; min-height: 52px; margin-top: .5rem; }
+.login-form__home { margin: 1.25rem 0 0; text-align: center; font-size: .875rem; }
 .login-form__home a {
     display: inline-block;
     min-height: 44px;
     line-height: 44px;
-    padding: 0 .25rem;
-    font-weight: 600;
+    padding: 0;
+    font-weight: 700;
+    text-decoration: underline;
     color: var(--maroon);
 }
 .login-form__home a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.login-copy { margin: 1.25rem 0 0; font-size: .75rem; text-align: center; }
 
-@media (max-width: 767.98px) {
-    .login-page { padding: 2rem 0 3.5rem; }
-    .login-card { grid-template-columns: 1fr; padding: 1.1rem; box-shadow: 4px 4px 0 var(--ink); }
-    .login-card__logo img { max-width: 160px; box-shadow: 4px 4px 0 var(--ink); }
+@media (max-width: 575.98px) {
+    .login-body { border-top-width: 8px; }
+    .login-page { padding: 4.9rem 16px 2rem; }
+    .login-card { padding: 1.5rem 1.6rem 1.75rem; }
+    .login-card__logo { width: 220px; height: 150px; }
+    .login-card__subtitle { font-size: .875rem; }
+    .login-card label { font-size: .8rem; }
 }

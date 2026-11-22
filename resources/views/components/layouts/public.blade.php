@@ -1,4 +1,4 @@
-@props(['title' => 'STRFM Esa Unggul', 'bodyClass' => ''])
+@props(['title' => 'STRFM Esa Unggul', 'bodyClass' => '', 'standalone' => false])
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -15,11 +15,15 @@
     @stack('styles')
 </head>
 <body class="{{ $bodyClass }}">
-    <x-public.navbar />
+    @unless ($standalone)
+        <x-public.navbar />
+    @endunless
 
     <main>{{ $slot }}</main>
 
-    <x-public.footer />
+    @unless ($standalone)
+        <x-public.footer />
+    @endunless
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
@@ -46,7 +50,9 @@
             });
         </script>
     @endif
-    <script src="{{ asset('assets/js/searchpodcast.js') }}"></script>
+    @unless ($standalone)
+        <script src="{{ asset('assets/js/searchpodcast.js') }}"></script>
+    @endunless
     @stack('scripts')
 </body>
 </html>
