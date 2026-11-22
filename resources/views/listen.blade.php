@@ -1,83 +1,58 @@
-<!DOCTYPE html>
-<html lang="en">
+<x-layouts.public title="Listen - STRFM Esa Unggul">
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/css/pages/listen.css') }}">
+    @endpush
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>STRFM Esa Unggul</title>
-  <link rel="icon" type="image/png" href="/assets/img/logo-strfm.jpg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.css'>
-  <link rel='stylesheet' href='https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css'>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/index.css">
-</head>
+    @php
+        $programTones = ['pink', 'lav', 'green', 'orange'];
+        $isSearchMode = $search_mode === 'podcast';
+    @endphp
 
-<body>
-  @include('layouts.navbar')
+    <x-public.page-header title="Listen" />
 
-  @if (session('error'))
-    <div class="alert alert-danger">
-      {{ session('error') }}
-    </div>
-  @endif
-
-    <!-- Breadcrumb Start -->
-  <div class="breadcrumb-wrap">
-    <div class="container-fluid">
-      <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/home">Home</a></li>
-        <li class="breadcrumb-item active">Listen</li>
-      </ul>
-    </div>
-  </div>
-  <!-- Breadcrumb End -->
-
-  <!-- Main Content -->
-  <div class="container">
-    @if ($search_mode !== 'podcast')
-      <!-- Our Podcast -->
-      <section class="text-center my-5">
-        <h3 class="mb-4 fw-bold text-primary text-uppercase title">Our Segment Podcast</h3>
+    <div class="listen-page">
         <div class="container">
-          <div class="row" id="podcast-gallery-listen">
-            @foreach ($contents as $content)
-              <div class="col-md-3 mb-3">
-                <a href="/listen/content/{{ $content['id'] }}">
-                  <img src="/assets/uploads/{{ $content['image'] }}" class="img-fluid rounded-4" alt="Podcast 1">
-                </a>
-              </div>
-            @endforeach
-          </div>
+            @unless ($isSearchMode)
+                <section class="listen-section" aria-labelledby="segment-title">
+                    <x-public.sticker tag="h2" size="sm" id="segment-title">Our Segment Podcast</x-public.sticker>
+
+                    @if ($contents->isEmpty())
+                        <p class="listen-empty">Belum ada segmen.</p>
+                    @else
+                        <div class="row g-4 mt-1" id="podcast-gallery-listen">
+                            @foreach ($contents as $content)
+                                <div class="col-6 col-lg-3">
+                                    <x-public.program-card
+                                        :href="'/listen/content/'.$content['id']"
+                                        :image="$content['image']"
+                                        :title="$content['title']"
+                                        :number="$loop->iteration"
+                                        :tone="$programTones[$loop->index % 4]"
+                                    />
+                                </div>
+                            @endforeach
+                        </div>
+                    @endif
+                </section>
+            @endunless
+
+            <section class="listen-section" aria-labelledby="episode-title">
+                <x-public.sticker tag="h2" size="sm" tone="sky" id="episode-title">{{ $isSearchMode ? 'Result Podcast' : 'last Podcast' }}</x-public.sticker>
+
+                @if ($last_episodes->isEmpty())
+                    <p class="listen-empty">Belum ada episode.</p>
+                @else
+                    <div class="podcast-container">
+                        @foreach ($last_episodes as $episode)
+                            <article class="podcast-card" aria-label="{{ $episode['title'] }}">
+                                <h3 class="podcast-card__title">{{ $episode['title'] }}</h3>
+                                <iframe class="podcast-card__player" src="{{ $episode['audio'] }}" title="{{ $episode['title'] }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+                                <p class="podcast-card__desc">{{ $episode['description'] }}</p>
+                            </article>
+                        @endforeach
+                    </div>
+                @endif
+            </section>
         </div>
-      </section>
-    @endif
-
-    <section class="text-center my-5">
-      <h3 class="mt-3 mb-2 fw-bold text-primary text-uppercase title">{{ $search_mode !=''? 'Result Podcast' : 'last Podcast' }}</h3>
-      <div class="podcast-container">
-        @foreach ($last_episodes as $episode)
-          <div class="podcast-card">
-            <div class="podcast-content">
-              <iframe src="{{ $episode['audio'] }}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-              <h3>Deskripsi</h3>
-              <p>{{ $episode['description'] }}</p>
-              <button class="read-more">Lihat Selengkapnya</button>
-            </div>
-          </div>
-        @endforeach
-      </div>
-    </section>
-  </div>
-
-  @include('layouts.footer')
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src='https://code.jquery.com/jquery-1.12.0.min.js'></script>
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.js'></script>
-  <script src="/assets/js/index.js"></script>
-  <script src="/assets/js/searchpodcast.js"></script>
-</body>
-
-</html>
+    </div>
+</x-layouts.public>

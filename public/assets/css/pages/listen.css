@@ -1,0 +1,50 @@
+/* Listen: segmen (program-card) + daftar episode kartu poster */
+.listen-page { padding: 3rem 0 5rem; }
+.listen-section + .listen-section { margin-top: 3.5rem; }
+.listen-empty { margin: 1rem 0 0; font-weight: 600; color: var(--maroon); }
+.podcast-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    gap: 1.5rem;
+    margin-top: 1.25rem;
+}
+.podcast-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: .75rem;
+    padding: 1rem;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.podcast-card__title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--maroon);
+    overflow-wrap: anywhere;
+}
+.podcast-card__player {
+    display: block;
+    width: 100%;
+    height: 152px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--lav);
+}
+.podcast-card__desc {
+    margin: 0;
+    font-size: .9rem;
+    line-height: 1.5;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 575.98px) {
+    .listen-page { padding: 2rem 0 3.5rem; }
+    .listen-section + .listen-section { margin-top: 2.5rem; }
+    .podcast-card { box-shadow: 4px 4px 0 var(--ink); }
+}
