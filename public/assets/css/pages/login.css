@@ -52,9 +52,10 @@
 .login-form__home { margin: 1.25rem 0 0; text-align: center; font-size: .875rem; }
 .login-form__home a {
     display: inline-block;
+    min-width: 44px;
     min-height: 44px;
     line-height: 44px;
-    padding: 0;
+    padding: 0 .5rem;
     font-weight: 700;
     text-decoration: underline;
     color: var(--maroon);

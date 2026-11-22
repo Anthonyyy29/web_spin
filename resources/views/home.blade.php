@@ -46,7 +46,7 @@
         </div>
     </section>
 
-    <x-public.film-strip>SPIN THE RADIO &#9733; VOICE, INSPIRE, ACTION! &#9733; STRFM ESA UNGGUL &#9733; SPIN THE RADIO &#9733; VOICE, INSPIRE, ACTION! &#9733;</x-public.film-strip>
+    <x-public.film-strip>ON AIR &middot; PODCAST &middot; NEWS &middot; CREW &middot; ON AIR &middot; PODCAST &middot; NEWS &middot; CREW &middot;</x-public.film-strip>
 
     <section class="home-section home-podcast" aria-labelledby="podcast-title">
         <div class="home-section__dots home-section__dots--left halftone" aria-hidden="true"></div>
