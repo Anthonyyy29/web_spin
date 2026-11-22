@@ -14,15 +14,7 @@
                     <x-public.sticker tag="h2" size="sm" id="top-news-title">Top News</x-public.sticker>
                     <div class="news-top">
                         @foreach ($top_news as $item)
-                            <a href="{{ url('/news/details/'.$item['id']) }}" class="news-card {{ $loop->first ? 'news-card--lead' : '' }}">
-                                <span class="news-card__frame">
-                                    <img src="/assets/uploads/{{ $item['image'] }}" alt="" loading="lazy">
-                                </span>
-                                <span class="news-card__body">
-                                    <time class="news-card__date"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ $item['created_at'] }}</time>
-                                    <strong class="news-card__title">{{ $item['title'] }}</strong>
-                                </span>
-                            </a>
+                            <x-public.news-card :item="$item" :lead="$loop->first" />
                         @endforeach
                     </div>
                 </section>
@@ -40,15 +32,7 @@
                     @if (count($newsList))
                         <div class="news-grid">
                             @foreach ($newsList as $item)
-                                <a href="{{ url('/news/details/'.$item['id']) }}" class="news-card">
-                                    <span class="news-card__frame">
-                                        <img src="/assets/uploads/{{ $item['image'] }}" alt="" loading="lazy">
-                                    </span>
-                                    <span class="news-card__body">
-                                        <time class="news-card__date"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ $item['created_at'] }}</time>
-                                        <strong class="news-card__title">{{ $item['title'] }}</strong>
-                                    </span>
-                                </a>
+                                <x-public.news-card :item="$item" />
                             @endforeach
                         </div>
                     @else

@@ -14,21 +14,7 @@
             @else
                 <div class="news-grid news-grid--list">
                     @foreach ($news as $article)
-                        <a href="{{ url('/news/details/'.$article['id']) }}" class="news-card">
-                            <span class="news-card__frame">
-                                <img src="/assets/uploads/{{ $article['image'] }}" alt="" loading="lazy">
-                            </span>
-                            <span class="news-card__body">
-                                <time class="news-card__date"><i class="fa-regular fa-clock" aria-hidden="true"></i> {{ $article['created_at'] }}</time>
-                                <strong class="news-card__title">{{ $article['title'] }}</strong>
-                                @foreach ($article['description_row'] as $description)
-                                    @if ($description !== '')
-                                        <span class="news-card__excerpt">{{ $description }}</span>
-                                    @endif
-                                @endforeach
-                                <span class="news-card__more">Read More</span>
-                            </span>
-                        </a>
+                        <x-public.news-card :item="$article" :excerpt="true" />
                     @endforeach
                 </div>
             @endif
