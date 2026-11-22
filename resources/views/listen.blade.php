@@ -48,6 +48,7 @@
                                 <h3 class="podcast-card__title">{{ $episode['title'] }}</h3>
                                 <iframe class="podcast-card__player" src="{{ $episode['audio'] }}" title="{{ $episode['title'] }}" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
                                 <p class="podcast-card__desc">{{ $episode['description'] }}</p>
+                                <button type="button" class="read-more" hidden>Lihat Selengkapnya</button>
                             </article>
                         @endforeach
                     </div>
@@ -55,4 +56,8 @@
             </section>
         </div>
     </div>
+
+    @push('scripts')
+        <script src="{{ asset('assets/js/episode-readmore.js') }}"></script>
+    @endpush
 </x-layouts.public>

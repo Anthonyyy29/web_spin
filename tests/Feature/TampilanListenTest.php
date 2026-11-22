@@ -73,3 +73,17 @@ test('listen meng-escape judul dan deskripsi episode', function () {
         ->assertDontSee('<script>alert(1)</script>', false)
         ->assertSee('&lt;script&gt;alert(1)&lt;/script&gt;', false);
 });
+
+test('listen merender tombol read-more dan memuat skripnya', function () {
+    Episode::factory()->create();
+
+    $this->get('/listen')
+        ->assertOk()
+        ->assertSee('class="read-more"', false)
+        ->assertSee('Lihat Selengkapnya')
+        ->assertSee('assets/js/episode-readmore.js', false);
+});
+
+test('listen tanpa episode tetap terbuka tanpa tombol read-more', function () {
+    $this->get('/listen')->assertOk()->assertDontSee('class="read-more"', false);
+});

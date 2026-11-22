@@ -48,3 +48,17 @@
     .listen-section + .listen-section { margin-top: 2.5rem; }
     .podcast-card { box-shadow: 4px 4px 0 var(--ink); }
 }
+
+.podcast-card .read-more {
+    align-self: flex-start;
+    min-height: 44px;
+    padding: .5rem 1.1rem;
+    font: 600 .9rem var(--font-body, "Poppins", sans-serif);
+    color: var(--yellow);
+    background: var(--maroon);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    cursor: pointer;
+}
+.podcast-card .read-more[hidden] { display: none; }
+.podcast-card .read-more:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
