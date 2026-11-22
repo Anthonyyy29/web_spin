@@ -3,7 +3,7 @@
     <span class="program-card__strip" aria-hidden="true">{{ $tag }}</span>
     <span class="program-card__frame">
         @if ($image)
-            <img src="{{ asset('assets/uploads/'.$image) }}" alt="{{ $title }}" loading="lazy">
+            <img src="{{ asset('assets/uploads/'.$image) }}" alt="" loading="lazy">
         @else
             <span class="program-card__ph program-card__ph--{{ $tone }}" aria-hidden="true"></span>
         @endif

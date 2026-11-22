@@ -3,6 +3,7 @@
 test('layout memuat spin.css, Font Awesome 6 saja, dan judul', function () {
     $this->blade('<x-layouts.public title="Uji">isi</x-layouts.public>')
         ->assertSee('assets/css/spin.css', false)
+        ->assertSee('assets/js/searchpodcast.js', false)
         ->assertSee('font-awesome/6.7.2', false)
         ->assertDontSee('font-awesome/4.7.0', false)
         ->assertSee('<title>Uji</title>', false);

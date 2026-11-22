@@ -46,6 +46,7 @@
             });
         </script>
     @endif
+    <script src="{{ asset('assets/js/searchpodcast.js') }}"></script>
     @stack('scripts')
 </body>
 </html>

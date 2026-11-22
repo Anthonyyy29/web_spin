@@ -18,8 +18,9 @@
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav spin-nav__links mx-lg-auto">
                 @foreach ($links as [$label, $name, $pattern])
+                    @php($isActive = request()->routeIs($name) || request()->is($pattern.'*'))
                     <li class="nav-item">
-                        <a class="spin-nav__link {{ (request()->routeIs($name) || request()->is($pattern.'*')) ? 'is-active' : '' }}" href="{{ route($name) }}" @if ((request()->routeIs($name) || request()->is($pattern.'*'))) aria-current="page" @endif>{{ $label }}</a>
+                        <a class="spin-nav__link {{ $isActive ? 'is-active' : '' }}" href="{{ route($name) }}" @if ($isActive) aria-current="page" @endif>{{ $label }}</a>
                     </li>
                 @endforeach
             </ul>
