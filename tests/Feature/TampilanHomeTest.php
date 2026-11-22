@@ -46,3 +46,70 @@ test('home tanpa data tetap terbuka', function () {
         ->assertSee('Belum ada podcast.')
         ->assertSee('Belum ada crew.');
 });
+
+test('home merender ikon instagram dan linkedin hanya bila tautan ada', function () {
+    Crew::factory()->create([
+        'name' => 'Punya Dua Tautan',
+        'instagram_link' => 'https://instagram.com/dua',
+        'linkedin_link' => 'https://linkedin.com/in/dua',
+    ]);
+    Crew::factory()->create([
+        'name' => 'Tanpa Tautan',
+        'instagram_link' => null,
+        'linkedin_link' => null,
+    ]);
+
+    $this->get('/home')
+        ->assertOk()
+        ->assertSee('aria-label="Instagram Punya Dua Tautan"', false)
+        ->assertSee('aria-label="LinkedIn Punya Dua Tautan"', false)
+        ->assertDontSee('aria-label="Instagram Tanpa Tautan"', false)
+        ->assertDontSee('aria-label="LinkedIn Tanpa Tautan"', false)
+        ->assertSee('data-crew-controls', false)
+        ->assertSee('crew-card__foot', false);
+});
+
+test('kartu crew tanpa foto memakai siluet dan tidak merender gambar', function () {
+    Crew::factory()->create(['name' => 'Tanpa Foto', 'image' => '']);
+
+    $this->get('/home')
+        ->assertOk()
+        ->assertSee('crew-card__sil', false)
+        ->assertDontSee('class="crew-card__photo"', false);
+});
+
+test('kartu crew dengan foto merender gambar asli dengan siluet sebagai cadangan', function () {
+    Crew::factory()->create(['name' => 'Dengan Foto', 'image' => 'foto-uji.jpg']);
+
+    $this->get('/home')
+        ->assertOk()
+        ->assertSee('/assets/uploads/foto-uji.jpg', false)
+        ->assertSee('crew-card__sil', false);
+});
+
+test('home menaruh tombol lihat semua di kepala seksi podcast dan crew', function () {
+    Content::factory()->create();
+    Crew::factory()->create();
+
+    $this->get('/home')
+        ->assertOk()
+        ->assertSee('home-section__head', false)
+        ->assertSee('home-section__more', false)
+        ->assertSee(route('listen'), false)
+        ->assertSee(route('crew'), false);
+});
+
+test('kartu program memuat jumlah episode bila tersedia dan nomor di dalam kartu', function () {
+    $html = view('components.public.program-card', [
+        'title' => 'Judul Uji',
+        'number' => 3,
+        'episodeCount' => 12,
+        'href' => '/listen/content/1',
+    ])->render();
+
+    expect($html)
+        ->toContain('Episode terbaru')
+        ->toContain('12 episode')
+        ->toContain('12 eps')
+        ->toContain('program-card__num');
+});
