@@ -92,24 +92,7 @@
                 <div class="home-crew__viewport">
                     <div id="crew-slider" class="home-crew__row" tabindex="0" role="group" aria-roledescription="carousel" aria-label="Daftar crew">
                         @foreach ($crew as $anggota)
-                            <article class="crew-card" aria-label="{{ $anggota['name'] }}">
-                                <span class="crew-card__sil" aria-hidden="true"></span>
-                                @if (! empty($anggota['image']))
-                                    <img class="crew-card__photo" src="/assets/uploads/{{ $anggota['image'] }}" alt="" loading="lazy" onerror="this.remove()">
-                                @endif
-                                <p class="crew-card__role crew-card__role--{{ $roleTones[$loop->index % 4] }}">{{ $anggota['role'] }}</p>
-                                <div class="crew-card__foot">
-                                    <strong class="crew-card__name">{{ $anggota['name'] }}</strong>
-                                    <span class="crew-card__links">
-                                        @if (! empty($anggota['instagram_link']))
-                                            <a class="crew-card__link" href="{{ $anggota['instagram_link'] }}" target="_blank" rel="noopener" aria-label="Instagram {{ $anggota['name'] }}"><i class="fa-brands fa-instagram" aria-hidden="true"></i></a>
-                                        @endif
-                                        @if (! empty($anggota['linkedin_link']))
-                                            <a class="crew-card__link" href="{{ $anggota['linkedin_link'] }}" target="_blank" rel="noopener" aria-label="LinkedIn {{ $anggota['name'] }}"><i class="fa-brands fa-linkedin-in" aria-hidden="true"></i></a>
-                                        @endif
-                                    </span>
-                                </div>
-                            </article>
+                            <x-public.crew-card :crew="$anggota" :tone="$roleTones[$loop->index % 4]" />
                         @endforeach
                     </div>
                 </div>
