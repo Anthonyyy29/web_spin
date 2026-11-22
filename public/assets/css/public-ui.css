@@ -246,6 +246,11 @@ button {
     color: var(--spin-ink);
 }
 
+.spin-pill--orange {
+    background-color: var(--spin-orange);
+    color: var(--spin-ink);
+}
+
 .spin-pill--sky {
     background-color: var(--spin-sky);
     color: var(--spin-ink);
