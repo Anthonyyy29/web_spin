@@ -3,68 +3,67 @@
         title="ABOUT US"
         :breadcrumbs="[['label' => 'Home', 'url' => '/home'], ['label' => 'About Us']]" />
 
-    <div class="spin-container spin-section">
-        {{-- Profil Kabinet Sonavara --}}
-        <section class="spin-feature-card">
-            <div class="spin-feature-card__grid">
-                <div class="spin-feature-card__media spin-feature-card__media--pink">
-                    <div class="spin-feature-card__img-frame">
-                        <img src="/assets/img/cover.png" alt="Kabinet Sonavara — Spin The Radio FM" />
-                    </div>
+    {{-- Section 1: Kabinet Sonavara (Full-bleed Sky) --}}
+    <section class="spin-band spin-band--sky">
+        <div class="spin-container">
+            <div class="spin-about-card">
+                <div class="spin-about-card__media">
+                    <img src="/assets/img/cover.png" alt="Kabinet Sonavara — Spin The Radio FM" />
                 </div>
 
-                <div class="spin-feature-card__body">
-                    <span class="spin-tag spin-tag--yellow">Profil Organisasi</span>
+                <div class="spin-about-card__body">
+                    <x-public.sticker text="KABINET SONAVARA" tone="yellow" size="m" tag="h2" />
 
-                    <h2 style="margin: 1rem 0 0; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800; color: var(--spin-maroon);">
-                        Kabinet Sonavara
-                    </h2>
+                    <p class="spin-about-card__text">
+                        &ldquo;Sona&rdquo; berasal dari kata <em>sonus</em> bahasa Latin yang berarti suara atau bunyi. Kata ini merepresentasikan identitas utama Spin The Radio FM sebagai media yang lahir dari suara, komunikasi, dan penyampaian cerita.
+                    </p>
+                    <p class="spin-about-card__text">
+                        &ldquo;Vara&rdquo; dapat dikaitkan dengan bahasa Sanskerta, yang memiliki makna unggul, terbaik, atau pilihan. Makna ini menggambarkan harapan untuk menghadirkan kualitas terbaik dalam setiap proses, karya, dan kontribusi yang diberikan oleh anggota Spin The Radio FM.
+                    </p>
+                    <p class="spin-about-card__text">
+                        Perpaduan <strong>Sonus + Vara</strong> dapat dimaknai sebagai &ldquo;suara yang unggul&rdquo; atau &ldquo;suara yang membawa nilai terbaik.&rdquo; Nama ini menggambarkan semangat untuk menjadikan setiap suara di dalam Spin The Radio FM bukan sekadar terdengar, tetapi mampu berkembang menjadi gagasan, karya, dan kontribusi yang bermakna.
+                    </p>
 
-                    <div class="spin-article-prose" style="margin-top: 1rem;">
-                        <p>
-                            &ldquo;Sona&rdquo; berasal dari kata <em>sonus</em> bahasa Latin yang berarti suara atau bunyi. Kata ini merepresentasikan identitas utama Spin The Radio FM sebagai media yang lahir dari suara, komunikasi, dan penyampaian cerita.
-                        </p>
-                        <p>
-                            &ldquo;Vara&rdquo; dapat dikaitkan dengan bahasa Sanskerta, yang memiliki makna unggul, terbaik, atau pilihan. Makna ini menggambarkan harapan untuk menghadirkan kualitas terbaik dalam setiap proses, karya, dan kontribusi yang diberikan oleh anggota Spin The Radio FM.
-                        </p>
-                        <p>
-                            Perpaduan <strong>Sonus + Vara</strong> dapat dimaknai sebagai &ldquo;suara yang unggul&rdquo; atau &ldquo;suara yang membawa nilai terbaik.&rdquo; Nama ini menggambarkan semangat untuk menjadikan setiap suara di dalam Spin The Radio FM bukan sekadar terdengar, tetapi mampu berkembang menjadi gagasan, karya, dan kontribusi yang bermakna.
-                        </p>
-                    </div>
+                    {{-- Visi --}}
+                    <span class="spin-pill spin-pill--pink spin-pill--m">VISI</span>
+                    <p class="spin-about-card__text">
+                        Menjadikan Spin The Radio FM sebagai media kampus yang inovatif, profesional, inspiratif, dalam perkembangan media digital, serta menjadi wadah kolaborasi yang mampu mengembangkan potensi, kreativitas, dan prestasi mahasiswa melalui karya yang berdampak positif bagi lingkungan kampus.
+                    </p>
 
-                    {{-- Visi & Misi --}}
-                    <div class="spin-visi-misi">
-                        <div class="spin-info-box spin-info-box--yellow">
-                            <h3>Visi</h3>
-                            <p>
-                                Menjadikan Spin The Radio FM sebagai media kampus yang inovatif, profesional, inspiratif, dalam perkembangan media digital, serta menjadi wadah kolaborasi yang mampu mengembangkan potensi, kreativitas, dan prestasi mahasiswa melalui karya yang berdampak positif bagi lingkungan kampus.
-                            </p>
-                        </div>
-
-                        <div class="spin-info-box spin-info-box--sky">
-                            <h3>Misi</h3>
-                            <ol>
-                                <li>Menghadirkan program siaran dan konten digital yang kreatif, informatif, edukatif, serta relevan dengan kebutuhan dan minat mahasiswa.</li>
-                                <li>Membangun budaya organisasi yang komunikatif, kolaboratif, inklusif, dan menjunjung tinggi rasa kekeluargaan, sehingga tercipta lingkungan yang nyaman untuk belajar, berkarya, dan berkembang bersama.</li>
-                                <li>Mengembangkan kompetensi anggota melalui pelatihan, dan praktik langsung di bidang penyiaran, produksi konten, desain kreatif, videografi, serta pengelolaan media digital.</li>
-                                <li>Memperluas kolaborasi dengan organisasi mahasiswa, komunitas, institusi pendidikan, media, untuk meningkatkan eksistensi dan dampak positif Spin The Radio FM.</li>
-                                <li>Menjunjung tinggi etika, integritas, disiplin, dan profesionalisme dalam setiap proses kerja, penyelenggaraan program, serta aktivitas penyiaran sebagai wujud komitmen terhadap kualitas dan tanggung jawab organisasi.</li>
-                            </ol>
-                        </div>
-                    </div>
+                    {{-- Misi --}}
+                    <span class="spin-pill spin-pill--sky spin-pill--m">MISI</span>
+                    <ol class="spin-misi-list">
+                        <li class="spin-misi-item">
+                            <span class="spin-misi-num">1</span>
+                            <p>Menghadirkan program siaran dan konten digital yang kreatif, informatif, edukatif, serta relevan dengan kebutuhan dan minat mahasiswa.</p>
+                        </li>
+                        <li class="spin-misi-item">
+                            <span class="spin-misi-num">2</span>
+                            <p>Membangun budaya organisasi yang komunikatif, kolaboratif, inklusif, dan menjunjung tinggi rasa kekeluargaan, sehingga tercipta lingkungan yang nyaman untuk belajar, berkarya, dan berkembang bersama.</p>
+                        </li>
+                        <li class="spin-misi-item">
+                            <span class="spin-misi-num">3</span>
+                            <p>Mengembangkan kompetensi anggota melalui pelatihan, dan praktik langsung di bidang penyiaran, produksi konten, desain kreatif, videografi, serta pengelolaan media digital.</p>
+                        </li>
+                        <li class="spin-misi-item">
+                            <span class="spin-misi-num">4</span>
+                            <p>Memperluas kolaborasi dengan organisasi mahasiswa, komunitas, institusi pendidikan, media, untuk meningkatkan eksistensi dan dampak positif Spin The Radio FM.</p>
+                        </li>
+                        <li class="spin-misi-item">
+                            <span class="spin-misi-num">5</span>
+                            <p>Menjunjung tinggi etika, integritas, disiplin, dan profesionalisme dalam setiap proses kerja, penyelenggaraan program, serta aktivitas penyiaran sebagai wujud komitmen terhadap kualitas dan tanggung jawab organisasi.</p>
+                        </li>
+                    </ol>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        {{-- Lokasi & Form Kontak (Komponen/Input Papan 5) --}}
-        <section class="spin-section--divided">
+    {{-- Section 2: Find Us & Reach Out (Full-bleed Pink) --}}
+    <section class="spin-band spin-band--pink">
+        <div class="spin-container">
             <div class="spin-section__header">
-                <div>
-                    <x-public.sticker text="FIND US & REACH OUT" tone="yellow" size="m" tag="h2" />
-                    <p class="spin-section__subtitle">
-                        Kunjungi studio kami di Universitas Esa Unggul Kampus Bekasi atau kirim pesan langsung melalui formulir di bawah ini.
-                    </p>
-                </div>
+                <x-public.sticker text="FIND US & REACH OUT" tone="yellow" size="m" tag="h2" />
             </div>
 
             <div class="spin-contact-grid">
@@ -81,17 +80,14 @@
 
                 {{-- Form Kontak --}}
                 <div class="spin-form-card">
-                    <h3 style="margin: 0; font-size: 1.25rem; font-weight: 800;">Contact Us</h3>
-                    <p style="margin: 0.25rem 0 0; font-size: 0.875rem; font-weight: 500; color: rgba(42, 23, 64, 0.7);">
-                        Punya pertanyaan, saran, atau ingin berkolaborasi? Tulis pesanmu di sini.
-                    </p>
+                    <h3 class="spin-form-card__title">Contact Us</h3>
 
                     <form action="/aboutus/sendmail" method="POST" class="spin-form-stack">
                         @csrf
 
                         <div class="spin-field">
                             <label for="name" class="spin-field__label">Full Name</label>
-                            <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Nama lengkap"
+                            <input type="text" id="name" name="name" value="{{ old('name') }}" placeholder="Masukkan nama lengkap"
                                 @error('name') aria-invalid="true" @enderror
                                 class="spin-field__control {{ $errors->has('name') ? 'is-invalid' : '' }}" />
                             @error('name')
@@ -111,7 +107,7 @@
 
                         <div class="spin-field">
                             <label for="subject" class="spin-field__label">Subject</label>
-                            <input type="text" id="subject" name="subject" value="{{ old('subject') }}" placeholder="Topik pesan"
+                            <input type="text" id="subject" name="subject" value="{{ old('subject') }}" placeholder="Subjek pesan"
                                 @error('subject') aria-invalid="true" @enderror
                                 class="spin-field__control {{ $errors->has('subject') ? 'is-invalid' : '' }}" />
                             @error('subject')
@@ -121,7 +117,7 @@
 
                         <div class="spin-field">
                             <label for="message" class="spin-field__label">Message</label>
-                            <textarea id="message" name="message" rows="4" placeholder="Tulis pesanmu di sini..."
+                            <textarea id="message" name="message" rows="4" placeholder="Tulis pesan Anda di sini"
                                 @error('message') aria-invalid="true" @enderror
                                 class="spin-field__control {{ $errors->has('message') ? 'is-invalid' : '' }}">{{ old('message') }}</textarea>
                             @error('message')
@@ -131,31 +127,47 @@
 
                         <div>
                             <x-public.pill type="submit" tone="maroon" size="l" class="spin-pill--full-mobile">
-                                Send Message
+                                Send
                             </x-public.pill>
                         </div>
                     </form>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        {{-- Partners / Sponsors --}}
-        <section class="spin-section--divided">
-            <div style="text-align: center; margin-bottom: 2rem;">
-                <x-public.sticker text="OUR SATISFIED PARTNERS" tone="sky" size="m" tag="h2" />
+    {{-- Section 3: Our Satisfied Partners (Full-bleed Lavender + Auto-scrolling Marquee) --}}
+    <section class="spin-band spin-band--lavender">
+        <div class="spin-container">
+            <div class="spin-section__header">
+                <x-public.sticker text="OUR SATISFIED PARTNERS" tone="yellow" size="m" tag="h2" />
             </div>
 
             @if ($sponsors->isNotEmpty())
-                <div class="spin-sponsors-grid">
-                    @foreach ($sponsors as $sponsor)
-                        <div class="spin-sponsor-card">
-                            <img src="/assets/uploads/{{ $sponsor['image'] }}" alt="Partner logo" loading="lazy" />
-                        </div>
-                    @endforeach
+                <div class="spin-sponsors-marquee">
+                    <div class="spin-sponsors-track">
+                        @foreach ($sponsors as $sponsor)
+                            <div class="spin-sponsor-card">
+                                <img src="/assets/uploads/{{ $sponsor['image'] }}" alt="Partner logo" loading="lazy" />
+                            </div>
+                        @endforeach
+                        @foreach ($sponsors as $sponsor)
+                            <div class="spin-sponsor-card" aria-hidden="true">
+                                <img src="/assets/uploads/{{ $sponsor['image'] }}" alt="" loading="lazy" />
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+
+                <div class="spin-sponsors-hint">
+                    <span class="spin-sponsors-hint__dots" aria-hidden="true">
+                        <span></span><span></span><span></span>
+                    </span>
+                    <span>Logo bergulir otomatis ke kiri</span>
                 </div>
             @else
                 <div class="spin-empty-card">Belum ada data partner.</div>
             @endif
-        </section>
-    </div>
+        </div>
+    </section>
 </x-public.layout>

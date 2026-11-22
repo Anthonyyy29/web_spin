@@ -1,76 +1,92 @@
 <x-public.layout active="home" title="Spin The Radio FM — Universitas Esa Unggul">
-    {{-- Hero Section --}}
+    {{-- Hero Section (Poster Yellow + Maroon Wave + Vinyl & Polaroids) --}}
     <section class="spin-hero">
+        {{-- Gelombang maroon menyambung dari Navbar --}}
+        <div class="spin-hero__top-wave" aria-hidden="true">
+            <svg viewBox="0 0 1440 115" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+                <path d="M0 0H1440V52C1240 108 1040 108 820 70C600 32 420 110 200 72C100 54 40 72 0 90V0Z" fill="#9A134B" />
+            </svg>
+        </div>
+
+        {{-- Aksen Starburst Dekoratif --}}
+        <svg class="spin-hero__starburst-sky" viewBox="0 0 200 200" fill="currentColor" aria-hidden="true">
+            <polygon points="100,2 117,44 156,16 146,61 193,56 160,89 198,113 153,122 174,163 130,147 128,194 98,159 70,194 69,147 26,163 47,122 2,113 40,89 7,56 54,61 44,16 83,44" />
+        </svg>
+
+        <svg class="spin-hero__starburst-orange" viewBox="0 0 120 120" fill="currentColor" aria-hidden="true">
+            <polygon points="60,2 72,30 101,19 88,47 118,60 88,73 101,101 72,90 60,118 48,90 19,101 32,73 2,60 32,47 19,19 48,30" />
+        </svg>
+
         <div class="spin-container spin-hero__inner">
             <div class="spin-hero__grid">
                 <div class="spin-hero__copy">
-                    <span class="spin-hero__eyebrow">
-                        <span class="spin-hero__dot"></span>
-                        The Best Radio Campus &middot; UEU Bekasi
-                    </span>
+                    <x-public.sticker text="SPIN THE RADIO FM" tone="yellow" size="xl" tag="h1" />
 
-                    <div class="spin-hero__title">
-                        <x-public.sticker text="SPIN THE RADIO FM" tone="yellow" size="xl" tag="h1" />
-                    </div>
-
-                    <p class="spin-hero__tagline">&ldquo;Voice, Inspire, Action!&rdquo;</p>
+                    <p class="spin-hero__tagline">Voice, Inspire, Action!</p>
 
                     <p class="spin-hero__desc">
-                        Dengarkan siaran langsung, podcast kampus pilihan, berita hangat mahasiswa, dan kenal lebih dekat kru kreatif Spin The Radio FM Universitas Esa Unggul Kampus Bekasi.
+                        Radio kampus Universitas Esa Unggul. Suara anak kampus, didengar di mana saja.
                     </p>
 
                     <div class="spin-hero__actions">
-                        <x-public.pill tone="yellow" size="l" href="/listen">
-                            Dengarkan Podcast
+                        <x-public.pill tone="maroon" size="l" href="/listen">
+                            Dengarkan
                         </x-public.pill>
                         <x-public.pill tone="pink" size="l" href="/news">
-                            Baca Berita
+                            News
                         </x-public.pill>
                     </div>
                 </div>
 
-                {{-- Kartu Visual Logo & Live On Air --}}
-                <div class="spin-hero__visual">
-                    <div class="spin-onair-card">
-                        <div class="spin-onair-card__top">
-                            <span class="spin-onair-badge">
-                                <span class="spin-onair-badge__dot"></span>
-                                ON AIR
-                            </span>
-                            <span style="font-size: 0.75rem; font-weight: 800; letter-spacing: 0.06em; color: var(--spin-maroon);">STRFM</span>
+                {{-- Visual Vinyl + 3 Polaroid --}}
+                <div class="spin-hero__visual" aria-hidden="true">
+                    <div class="spin-vinyl-stage">
+                        <div class="spin-polaroid-mini spin-polaroid-mini--1">
+                            <div class="spin-polaroid-mini__frame">
+                                @if ($content->get(0))
+                                    <img src="/assets/uploads/{{ $content->get(0)['image'] }}" alt="" />
+                                @endif
+                            </div>
                         </div>
 
-                        <div class="spin-onair-card__logo">
-                            <img src="{{ asset('assets/ui/logo-spin.png') }}" alt="Logo Spin The Radio FM" />
+                        <div class="spin-polaroid-mini spin-polaroid-mini--2">
+                            <div class="spin-polaroid-mini__frame">
+                                @if ($content->get(1))
+                                    <img src="/assets/uploads/{{ $content->get(1)['image'] }}" alt="" />
+                                @endif
+                            </div>
                         </div>
 
-                        <p class="spin-onair-card__caption">Good Looking Tidak Perlu, Suara Nomor Satu!</p>
+                        <div class="spin-polaroid-mini spin-polaroid-mini--3">
+                            <div class="spin-polaroid-mini__frame">
+                                @if ($content->get(2))
+                                    <img src="/assets/uploads/{{ $content->get(2)['image'] }}" alt="" />
+                                @endif
+                            </div>
+                        </div>
+
+                        <div class="spin-vinyl-disc">
+                            <div class="spin-vinyl-label">
+                                <img src="{{ asset('assets/ui/logo-spin.png') }}" alt="" />
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-
-        {{-- Gelombang transisi ke krem --}}
-        <div class="spin-hero__wave" aria-hidden="true">
-            <svg viewBox="0 0 1440 72" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
-                <path d="M0 36C240 0 480 72 720 36C960 0 1200 72 1440 28V72H0V36Z" fill="#FFF8D6" />
-            </svg>
         </div>
     </section>
 
     {{-- Film Strip Divider (Papan 1) --}}
     <x-public.film-strip />
 
-    {{-- Section: Our Podcast --}}
-    <section class="spin-section">
+    {{-- Section: Our Podcast (Full-bleed Sky) --}}
+    <section class="spin-band spin-band--sky">
+        <div class="spin-halftone spin-halftone--left" aria-hidden="true"></div>
         <div class="spin-container">
             <div class="spin-section__header">
-                <div>
-                    <x-public.sticker text="OUR PODCAST" tone="yellow" size="l" tag="h2" />
-                    <p class="spin-section__subtitle">Segmen podcast pilihan dari studio Spin The Radio FM.</p>
-                </div>
-                <x-public.pill tone="maroon" size="m" href="/listen">
-                    Lihat Semua &rarr;
+                <x-public.sticker text="OUR PODCAST" tone="yellow" size="l" tag="h2" />
+                <x-public.pill tone="maroon" size="l" href="/listen">
+                    Lihat Semua
                 </x-public.pill>
             </div>
 
@@ -86,17 +102,12 @@
         </div>
     </section>
 
-    {{-- Section: Our Crew --}}
-    <section class="spin-section spin-section--tinted">
+    {{-- Section: Our Crew (Full-bleed Cream) --}}
+    <section class="spin-band spin-band--cream">
+        <div class="spin-halftone spin-halftone--right" aria-hidden="true"></div>
         <div class="spin-container">
             <div class="spin-section__header">
-                <div>
-                    <x-public.sticker text="OUR CREW" tone="sky" size="l" tag="h2" />
-                    <p class="spin-section__subtitle">Orang-orang di balik suara dan karya Spin The Radio FM.</p>
-                </div>
-                <x-public.pill tone="yellow" size="m" href="/crew">
-                    Lihat Semua Crew &rarr;
-                </x-public.pill>
+                <x-public.sticker text="OUR CREW" tone="yellow" size="l" tag="h2" />
             </div>
 
             @if ($crew->isNotEmpty())
@@ -109,10 +120,16 @@
                         @endforeach
                     </div>
 
-                    <x-public.carousel-controls :dots="min(max($crew->count(), 1), 5)" />
+                    <div class="spin-carousel__footer">
+                        <x-public.carousel-controls :dots="min(max($crew->count(), 1), 5)" />
+
+                        <x-public.pill tone="maroon" size="l" href="/crew">
+                            Lihat Semua
+                        </x-public.pill>
+                    </div>
                 </div>
             @else
-                <div class="spin-empty-card">Belum ada data crew.</div>
+                <div class="spin-empty-card">Belum ada crew.</div>
             @endif
         </div>
     </section>

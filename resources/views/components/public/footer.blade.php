@@ -16,7 +16,6 @@
                 <ul class="spin-footer__list">
                     <li><a href="/listen">Listen</a></li>
                     <li><a href="/news">News</a></li>
-                    <li><a href="/crew">Crew</a></li>
                     <li><a href="/aboutus">About Us</a></li>
                 </ul>
             </div>

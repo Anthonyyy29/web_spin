@@ -18,7 +18,7 @@
             loading="lazy" />
 
         <div class="spin-crew-card__role-wrap">
-            <span class="spin-crew-card__role spin-crew-card__role--{{ $roleTone }}">
+            <span class="spin-crew-card__role spin-crew-card__role--{{ $roleTone }}" data-text="{{ $crew['role'] }}">
                 {{ $crew['role'] }}
             </span>
         </div>

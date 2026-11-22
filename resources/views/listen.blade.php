@@ -1,17 +1,14 @@
 <x-public.layout active="listen" title="Listen — Spin The Radio FM">
     <x-public.page-header
-        title="OUR PODCAST"
+        title="LISTEN"
         :breadcrumbs="[['label' => 'Home', 'url' => '/home'], ['label' => 'Listen']]" />
 
-    <div class="spin-container spin-section">
-        @if ($search_mode !== 'podcast')
-            {{-- Segmen Podcast --}}
-            <section>
+    @if ($search_mode !== 'podcast')
+        {{-- Section: Our Segment Podcast (Full-bleed Sky) --}}
+        <section class="spin-band spin-band--sky">
+            <div class="spin-container">
                 <div class="spin-section__header">
-                    <div>
-                        <x-public.sticker text="OUR SEGMENT PODCAST" tone="yellow" size="m" tag="h2" />
-                        <p class="spin-section__subtitle">Pilih segmen favoritmu untuk melihat seluruh episode yang tersedia.</p>
-                    </div>
+                    <x-public.sticker text="OUR SEGMENT PODCAST" tone="yellow" size="l" tag="h2" />
                 </div>
 
                 @if ($contents->isNotEmpty())
@@ -23,17 +20,19 @@
                 @else
                     <div class="spin-empty-card">Belum ada segmen podcast.</div>
                 @endif
-            </section>
-        @endif
+            </div>
+        </section>
+    @endif
 
-        {{-- Episode Terbaru / Hasil Pencarian --}}
-        <section class="{{ $search_mode !== 'podcast' ? 'spin-section--divided' : '' }}">
+    {{-- Section: Last Podcast / Hasil Pencarian (Full-bleed Yellow) --}}
+    <section class="spin-band spin-band--yellow">
+        <div class="spin-container">
             <div class="spin-section__header">
                 <div>
                     <x-public.sticker
-                        :text="$search_mode !== '' ? 'Result Podcast' : 'LATEST PODCAST'"
-                        tone="sky"
-                        size="m"
+                        :text="$search_mode !== '' ? 'Result Podcast' : 'LAST PODCAST'"
+                        tone="yellow"
+                        size="l"
                         tag="h2" />
                     @if ($search_mode !== '')
                         <p class="spin-section__subtitle">
@@ -43,14 +42,14 @@
                 </div>
 
                 @if ($search_mode !== '')
-                    <x-public.pill tone="yellow" size="m" href="/listen">
-                        &larr; Kembali ke Semua Podcast
+                    <x-public.pill tone="maroon" size="m" href="/listen">
+                        &larr; Semua Podcast
                     </x-public.pill>
                 @endif
             </div>
 
             @if ($last_episodes->isNotEmpty())
-                <div class="spin-grid-3">
+                <div class="spin-grid-episodes">
                     @foreach ($last_episodes as $episode)
                         <article class="spin-episode-card">
                             <div class="spin-episode-card__embed">
@@ -62,14 +61,13 @@
                             </div>
 
                             <div class="spin-episode-card__body">
-                                <span class="spin-tag spin-tag--yellow">Episode</span>
-                                <h3 class="spin-episode-card__title">{{ $episode['title'] }}</h3>
+                                <h3 class="spin-episode-card__title">{{ $episode['title'] ?: 'Deskripsi' }}</h3>
                                 <p data-read-more-text class="spin-episode-card__desc spin-clamp-3">
                                     {{ $episode['description'] }}
                                 </p>
-                                <button type="button" data-read-more-btn class="spin-text-link">
+                                <x-public.pill type="button" tone="maroon" size="m" data-read-more-btn>
                                     Lihat Selengkapnya
-                                </button>
+                                </x-public.pill>
                             </div>
                         </article>
                     @endforeach
@@ -77,6 +75,6 @@
             @else
                 <div class="spin-empty-card">Belum ada episode podcast yang tersedia.</div>
             @endif
-        </section>
-    </div>
+        </div>
+    </section>
 </x-public.layout>

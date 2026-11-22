@@ -1,53 +1,48 @@
 <x-public.layout active="listen" :title="$content['title'].' — Spin The Radio FM'">
     <x-public.page-header
-        :title="$content['title']"
+        title="LISTEN"
         :breadcrumbs="[
             ['label' => 'Home', 'url' => '/home'],
             ['label' => 'Listen', 'url' => '/listen'],
             ['label' => $content['title']],
         ]" />
 
-    <div class="spin-container spin-section">
-        {{-- Kartu Cover Segmen --}}
-        <section class="spin-feature-card">
-            <div class="spin-feature-card__grid">
-                <div class="spin-feature-card__media">
-                    <div class="spin-feature-card__img-frame spin-feature-card__img-frame--square">
+    {{-- Section: Sampul Segmen (Full-bleed Sky + Polaroid + Tape) --}}
+    <section class="spin-band spin-band--sky">
+        <div class="spin-container">
+            <div class="spin-segmen-hero">
+                <div class="spin-polaroid-cover">
+                    <span class="spin-polaroid-cover__tape" aria-hidden="true"></span>
+                    <div class="spin-polaroid-cover__img">
                         <img src="/assets/uploads/{{ $content['image'] }}" alt="{{ $content['title'] }}" />
                     </div>
+                    <p class="spin-polaroid-cover__caption">{{ $content['title'] }}</p>
                 </div>
 
-                <div class="spin-feature-card__body">
-                    <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-                        <span class="spin-tag spin-tag--maroon">Segmen Podcast</span>
-                        <span class="spin-tag spin-tag--yellow">{{ $episodes->count() }} Episode</span>
-                    </div>
+                <div class="spin-segmen-intro">
+                    <x-public.sticker :text="$content['title']" tone="yellow" size="xl" tag="h2" />
 
-                    <h2 style="margin: 1rem 0 0; font-size: clamp(1.5rem, 2.5vw, 2rem); font-weight: 800;">
-                        {{ $content['title'] }}
-                    </h2>
+                    <x-public.pill tone="sky" size="m" href="#daftar-episode">
+                        {{ $episodes->count() }} Episode
+                    </x-public.pill>
 
-                    <p style="margin: 0.75rem 0 0; font-size: 0.9375rem; font-weight: 500; line-height: 1.7; color: rgba(42, 23, 64, 0.8);">
+                    <p class="spin-segmen-intro__desc">
                         {{ $content['description'] ?: 'Discover deep conversations and insightful stories in our latest podcast series.' }}
                     </p>
-
-                    <div style="margin-top: 1.5rem;">
-                        <x-public.pill tone="sky" size="m" href="/listen">
-                            &larr; Semua Segmen
-                        </x-public.pill>
-                    </div>
                 </div>
             </div>
-        </section>
+        </div>
+    </section>
 
-        {{-- Daftar Episode --}}
-        <section class="spin-section--divided">
+    {{-- Section: Daftar Episode (Full-bleed Yellow) --}}
+    <section id="daftar-episode" class="spin-band spin-band--yellow">
+        <div class="spin-container">
             <div class="spin-section__header">
-                <x-public.sticker text="DAFTAR EPISODE" tone="yellow" size="m" tag="h2" />
+                <x-public.sticker text="EPISODE" tone="yellow" size="l" tag="h2" />
             </div>
 
             @if ($episodes->isNotEmpty())
-                <div class="spin-grid-3">
+                <div class="spin-grid-episodes">
                     @foreach ($episodes as $episode)
                         <article class="spin-episode-card">
                             <div class="spin-episode-card__embed">
@@ -59,13 +54,13 @@
                             </div>
 
                             <div class="spin-episode-card__body">
-                                <h3 class="spin-episode-card__title">{{ $episode['title'] }}</h3>
+                                <h3 class="spin-episode-card__title">{{ $episode['title'] ?: 'Deskripsi' }}</h3>
                                 <p data-read-more-text class="spin-episode-card__desc spin-clamp-3">
                                     {{ $episode['description'] }}
                                 </p>
-                                <button type="button" data-read-more-btn class="spin-text-link">
+                                <x-public.pill type="button" tone="maroon" size="m" data-read-more-btn>
                                     Lihat Selengkapnya
-                                </button>
+                                </x-public.pill>
                             </div>
                         </article>
                     @endforeach
@@ -73,6 +68,6 @@
             @else
                 <div class="spin-empty-card">Belum ada episode untuk segmen ini.</div>
             @endif
-        </section>
-    </div>
+        </div>
+    </section>
 </x-public.layout>

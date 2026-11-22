@@ -1,4 +1,4 @@
-@props(['placeholder' => 'Cari podcast...'])
+@props(['placeholder' => 'Cari program, crew, berita'])
 
 <div data-search-wrapper class="spin-search">
     <form action="/listen/search" method="GET" class="spin-search__form">
