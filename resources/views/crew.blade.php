@@ -27,7 +27,7 @@
             @foreach ($crew as $anggota)
             <div class="card">
                 <div class="imbBx">
-                    <img src="/assets/uploads/{{ $anggota['image'] }}" alt="">
+                    <img src="/assets/uploads/{{ $anggota['image'] }}" alt="" >
                 </div>
                 <div class="content">
                     <div class="contentBx">
