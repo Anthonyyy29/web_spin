@@ -1,0 +1,65 @@
+/* Login: kartu form bergaya poster */
+.login-page { padding: 3rem 0 5rem; }
+.login-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 2rem;
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--ink);
+    background: var(--yellow);
+}
+.login-card__logo img {
+    display: block;
+    width: 100%;
+    max-width: 320px;
+    height: auto;
+    margin: 0 auto;
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    box-shadow: 6px 6px 0 var(--ink);
+    background: var(--lav);
+}
+.login-card__form .sticker { margin-bottom: 1.25rem; }
+
+.login-form__group { margin-bottom: 1rem; }
+.login-card label { display: block; margin-bottom: .25rem; font-weight: 600; }
+.login-card input[type="text"],
+.login-card input[type="password"] {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: .6rem .8rem;
+    border: 3px solid var(--ink);
+    border-radius: 6px;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+}
+.login-card input[type="text"]:focus-visible,
+.login-card input[type="password"]:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px var(--pink);
+}
+.login-form__submit { width: 100%; min-height: 44px; justify-content: center; }
+.login-form__home { margin: 1.25rem 0 0; text-align: center; }
+.login-form__home a {
+    display: inline-block;
+    min-height: 44px;
+    line-height: 44px;
+    padding: 0 .25rem;
+    font-weight: 600;
+    color: var(--maroon);
+}
+.login-form__home a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+
+@media (max-width: 767.98px) {
+    .login-page { padding: 2rem 0 3.5rem; }
+    .login-card { grid-template-columns: 1fr; padding: 1.1rem; box-shadow: 4px 4px 0 var(--ink); }
+    .login-card__logo img { max-width: 160px; box-shadow: 4px 4px 0 var(--ink); }
+}

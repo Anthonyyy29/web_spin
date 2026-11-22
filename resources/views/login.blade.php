@@ -1,73 +1,32 @@
-<!DOCTYPE html>
-<html lang="en">
+<x-layouts.public title="Login - STRFM Esa Unggul">
+    @push('styles')
+        <link rel="stylesheet" href="{{ asset('assets/css/pages/login.css') }}">
+    @endpush
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Form</title>
-    <link rel="icon" type="image/png" href="{{ asset('assets/img/logo-strfm.jpg') }}">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="{{ asset('assets/css/login.css') }}">
-
-    <style>
-        .login-image {
-            background: url('{{ asset('assets/img/logo-strfm.jpg') }}') no-repeat center center;
-            background-size: cover;
-            min-height: 300px;
-        }
-    </style>
-</head>
-
-<body>
-
-    <div class="container d-flex justify-content-center align-items-center">
-        <div class="row login-container">
-            <div class="col-md-6 login-image"></div>
-            <div class="col-md-6 login-form">
-                <h3 class="mb-4 text-center">LOGIN</h3>
-                <form action="{{ url('/login/checklogin') }}" method="post">
-                    @csrf
-                    <input type="hidden" name="id" value="1">
-                    <div class="mb-3">
-                        <label for="username" class="form-label">Username</label>
-                        <input type="text" name="username" class="form-control" id="username" placeholder="Your Username">
-                    </div>
-                    <div class="mb-3">
-                        <label for="password" class="form-label">Password</label>
-                        <input type="password" name="password" class="form-control" id="password" placeholder="Your Password">
-                    </div>
-                    <button type="submit" class="btn btn-primary w-100">Login</button>
-                    <p class="mt-3 text-center">Return Home <a href="{{ url('/') }}">Here</a></p>
-                </form>
+    <section class="login-page" aria-labelledby="login-title">
+        <div class="container">
+            <div class="login-card">
+                <div class="login-card__logo">
+                    <img src="{{ asset('assets/img/logo-strfm.jpg') }}" alt="Logo Spin The Radio FM" width="320" height="320">
+                </div>
+                <div class="login-card__form">
+                    <x-public.sticker tag="h1" size="md" id="login-title">LOGIN</x-public.sticker>
+                    <form action="{{ url('/login/checklogin') }}" method="post">
+                        @csrf
+                        <input type="hidden" name="id" value="1">
+                        <div class="login-form__group">
+                            <label for="username">Username</label>
+                            <input type="text" name="username" id="username" placeholder="Your Username" autocomplete="username" autocapitalize="none" spellcheck="false">
+                        </div>
+                        <div class="login-form__group">
+                            <label for="password">Password</label>
+                            <input type="password" name="password" id="password" placeholder="Your Password" autocomplete="current-password">
+                        </div>
+                        <x-public.pill type="submit" class="login-form__submit">Login</x-public.pill>
+                        <p class="login-form__home">Return Home <a href="{{ url('/') }}">Here</a></p>
+                    </form>
+                </div>
             </div>
         </div>
-    </div>
-
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
-
-    @if (session('success'))
-        <script>
-            Swal.fire({
-                icon: "success",
-                title: "Success!",
-                text: @json(session('success')),
-                showConfirmButton: false,
-                timer: 2000
-            });
-        </script>
-    @endif
-    @if (session('error'))
-        <script>
-            Swal.fire({
-                icon: "error",
-                title: "Error!",
-                text: @json(session('error')),
-                showConfirmButton: false,
-                timer: 2000
-            });
-        </script>
-    @endif
-</body>
-
-</html>
+    </section>
+</x-layouts.public>

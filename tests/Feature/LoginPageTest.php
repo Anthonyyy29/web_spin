@@ -11,7 +11,20 @@ test('tamu melihat form login', function () {
         ->assertSee('name="username"', false)
         ->assertSee('name="password"', false)
         ->assertSee('name="_token"', false)
-        ->assertSee('assets/css/login.css', false);
+        ->assertSee('assets/css/spin.css', false);
+});
+
+test('halaman login memuat navbar tanpa aria-current dan tanpa tombol Login', function () {
+    $this->get('/login')->assertOk()
+        ->assertSee('spin-nav', false)
+        ->assertDontSee('aria-current', false)
+        ->assertDontSee('>Login</a>', false);
+});
+
+test('halaman login memuat tombol submit dan tautan Return Home', function () {
+    $this->get('/login')->assertOk()
+        ->assertSee('type="submit"', false)
+        ->assertSee('Return Home');
 });
 
 test('pesan kilat tampil dan di-escape', function () {
