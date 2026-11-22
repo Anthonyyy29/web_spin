@@ -1,7 +1,7 @@
 @props(['title' => '', 'crumbs' => []])
 <header class="page-header">
     <div class="container page-header__inner">
-        <x-public.sticker tag="h1" size="md">{{ $title }}</x-public.sticker>
+        <x-public.sticker tag="h1" size="md" tone="sky">{{ $title }}</x-public.sticker>
         @if (count($crumbs))
             <nav aria-label="Breadcrumb">
                 <ol class="page-header__crumbs">

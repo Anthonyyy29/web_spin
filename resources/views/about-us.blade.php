@@ -4,7 +4,7 @@
         <link rel="stylesheet" href="{{ asset('assets/css/pages/about.css') }}">
     @endpush
 
-    <x-public.page-header title="About Us" />
+    <x-public.page-header title="About Us" :crumbs="[['Home', route('home')], ['About Us', null]]" />
 
     <section class="about-intro" aria-labelledby="about-kabinet">
         <div class="container">

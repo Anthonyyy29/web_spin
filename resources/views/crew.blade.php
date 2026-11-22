@@ -7,7 +7,7 @@
         $roleTones = ['yellow', 'green', 'sky', 'orange'];
     @endphp
 
-    <x-public.page-header title="Our Crew" />
+    <x-public.page-header title="Our Crew" :crumbs="[['Home', route('home')], ['Crew', null]]" />
 
     <section class="crew-page" aria-label="Daftar crew">
         <div class="container">

@@ -8,7 +8,7 @@
         $isSearchMode = $search_mode === 'podcast';
     @endphp
 
-    <x-public.page-header title="Listen" />
+    <x-public.page-header title="Listen" :crumbs="[['Home', route('home')], ['Listen', null]]" />
 
     <div class="listen-page">
         <div class="container">

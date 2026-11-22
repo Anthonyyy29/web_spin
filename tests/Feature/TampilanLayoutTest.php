@@ -1,5 +1,9 @@
 <?php
 
+use Illuminate\Foundation\Testing\RefreshDatabase;
+
+uses(RefreshDatabase::class);
+
 test('layout memuat spin.css, Font Awesome 6 saja, dan judul', function () {
     $this->blade('<x-layouts.public title="Uji">isi</x-layouts.public>')
         ->assertSee('assets/css/spin.css', false)
@@ -56,4 +60,43 @@ test('komponen publik merender kelas dan tautan yang benar', function () {
         ->assertSee('program-card', false)->assertSee('PODCAST');
 
     $this->blade('<x-public.film-strip>jalan</x-public.film-strip>')->assertSee('film-strip', false);
+});
+
+test('page-header memakai stiker tone sky dan crumb terakhir tanpa tautan', function () {
+    $html = (string) $this->blade('<x-public.page-header title="Our Crew" :crumbs="[[\'Home\', \'/home\'], [\'Crew\', null]]" />');
+
+    expect($html)
+        ->toContain('sticker--sky')
+        ->toMatch('/<li><a href="\/home">Home<\/a><\/li>/')
+        ->toMatch('/<li aria-current="page">Crew<\/li>/');
+});
+
+test('crew, listen, dan about memuat breadcrumb Home di header', function (string $path, string $label) {
+    $html = $this->get($path)->assertOk()->getContent();
+
+    expect($html)
+        ->toMatch('/<li><a href="[^"]*\/home">Home<\/a><\/li>/')
+        ->toContain('<li aria-current="page">'.$label.'</li>');
+})->with([
+    ['/crew', 'Crew'],
+    ['/listen', 'Listen'],
+    ['/aboutus', 'About Us'],
+]);
+
+test('navbar HP punya tombol cari dan hamburger yang mengendalikan menu yang sama', function () {
+    $html = (string) $this->blade('<x-layouts.public title="Uji">isi</x-layouts.public>');
+
+    expect(substr_count($html, 'aria-controls="navbarNav"'))->toBe(2)
+        ->and(substr_count($html, 'id="navbarNav"'))->toBe(1)
+        ->and($html)->toContain('id="navSearchToggle"')
+        ->toContain('placeholder="Cari podcast"')
+        ->toContain('spin-nav__scrim');
+});
+
+test('footer satu kolom di HP dan logo berupa potongan persegi panjang', function () {
+    $html = (string) $this->blade('<x-public.footer />');
+
+    expect($html)->toContain('logo-crop spin-footer__logo')
+        ->toContain('col-lg-2 col-sm-4 col-12')
+        ->toContain('col-lg-3 col-sm-8 col-12');
 });

@@ -10,11 +10,17 @@
 <nav class="spin-nav navbar navbar-expand-lg sticky-top" aria-label="Navigasi utama">
     <div class="container spin-nav__inner">
         <a class="navbar-brand spin-nav__brand" href="{{ route('home') }}">
-            <img src="{{ asset('assets/img/logo-strfm.jpg') }}" alt="Spin The Radio FM" width="56" height="56">
+            <span class="logo-crop"><img src="{{ asset('assets/img/logo-strfm.jpg') }}" alt="Spin The Radio FM" width="78" height="52"></span>
         </a>
-        <button class="spin-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka menu">
-            <i class="fa-solid fa-bars"></i>
-        </button>
+        <div class="spin-nav__actions d-lg-none">
+            <button class="spin-nav__toggle" type="button" id="navSearchToggle" aria-controls="navbarNav" aria-expanded="false" aria-label="Cari podcast">
+                <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            </button>
+            <button class="spin-nav__toggle navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Buka menu">
+                <i class="fa-solid fa-bars" aria-hidden="true"></i>
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+        </div>
         <div class="collapse navbar-collapse" id="navbarNav">
             <ul class="navbar-nav spin-nav__links mx-lg-auto">
                 @foreach ($links as [$label, $name, $pattern])
@@ -27,11 +33,12 @@
             <div class="position-relative spin-nav__search">
                 <form class="spin-search" action="{{ url('/listen/search') }}" method="GET" role="search">
                     <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
-                    <input id="searchInput" type="search" name="query" placeholder="Cari program, crew, berita" autocomplete="off" aria-label="Cari podcast">
+                    <input id="searchInput" type="search" name="query" placeholder="Cari podcast" autocomplete="off" aria-label="Cari podcast">
                 </form>
                 <div id="suggestionBox" class="list-group position-absolute w-100 shadow d-none"></div>
             </div>
         </div>
+        <div class="spin-nav__scrim" aria-hidden="true"></div>
     </div>
 </nav>
 <script>

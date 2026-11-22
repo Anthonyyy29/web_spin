@@ -1,5 +1,19 @@
 let groupedSuggestions = {};
 
+/**
+ * API mengirim "path?query=judul" tanpa encoding; encode nilai query di sisi klien.
+ */
+function encodeSuggestionUrl(url) {
+    const marker = '?query=';
+    const index = url.indexOf(marker);
+
+    if (index === -1) {
+        return url;
+    }
+
+    return url.slice(0, index + marker.length) + encodeURIComponent(url.slice(index + marker.length));
+}
+
 function fetchPodcastData(callback) {
     $.ajax({
         url: BASE_URL + 'api/podcastlist',
@@ -40,16 +54,14 @@ $(document).ready(function () {
 
                 if (filtered.length > 0) {
                     found = true;
-                    $box.append(`<div class="list-group-item active bg-secondary px-2 py-1">${segment}</div>`);
+                    $box.append($('<div>').addClass('spin-suggest__group').text(segment));
                     filtered.forEach(item => {
-                        const $item = $('<a>')
-                            .addClass('list-group-item list-group-item-action d-flex justify-content-between align-items-center px-2 py-1')
-                            .attr('href', BASE_URL + item.url);
-
-                        const $label = $('<span>').text(item.label);
-
-                        $item.append($label);
-                        $box.append($item);
+                        $box.append(
+                            $('<a>')
+                                .addClass('spin-suggest__item')
+                                .attr('href', BASE_URL + encodeSuggestionUrl(item.url))
+                                .text(item.label)
+                        );
                     });
                 }
             }
@@ -64,4 +76,37 @@ $(document).ready(function () {
             $('#suggestionBox').addClass('d-none');
         }
     });
+
+    const menuElement = document.getElementById('navbarNav');
+    const searchToggle = document.getElementById('navSearchToggle');
+
+    if (menuElement && searchToggle && window.bootstrap) {
+        const menu = bootstrap.Collapse.getOrCreateInstance(menuElement, {toggle: false});
+        let focusSearchOnOpen = false;
+
+        searchToggle.addEventListener('click', function () {
+            if (menuElement.classList.contains('show')) {
+                $('#searchInput').trigger('focus');
+            } else {
+                focusSearchOnOpen = true;
+                menu.show();
+            }
+        });
+
+        menuElement.addEventListener('shown.bs.collapse', function () {
+            searchToggle.setAttribute('aria-expanded', 'true');
+            if (focusSearchOnOpen) {
+                focusSearchOnOpen = false;
+                $('#searchInput').trigger('focus');
+            }
+        });
+
+        menuElement.addEventListener('hidden.bs.collapse', function () {
+            searchToggle.setAttribute('aria-expanded', 'false');
+        });
+
+        $('.spin-nav__scrim').on('click', function () {
+            menu.hide();
+        });
+    }
 });
