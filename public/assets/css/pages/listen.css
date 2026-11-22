@@ -1,64 +1,13 @@
-/* Listen: segmen (program-card) + daftar episode kartu poster */
-.listen-page { padding: 3rem 0 5rem; }
-.listen-section + .listen-section { margin-top: 3.5rem; }
-.listen-empty { margin: 1rem 0 0; font-weight: 600; color: var(--maroon); }
-.podcast-container {
+/* Listen: kartu segmen 4 kolom (Figma 31:2167) dan 2 kolom di HP (31:2605) */
+.listen-segments {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 1.5rem;
-    margin-top: 1.25rem;
+    margin-top: 2.5rem;
 }
-.podcast-card {
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
-    gap: .75rem;
-    padding: 1rem;
-    background: var(--cream);
-    border: 3px solid var(--ink);
-    border-radius: 6px;
-    box-shadow: 6px 6px 0 var(--ink);
+@media (max-width: 991.98px) {
+    .listen-segments { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
-.podcast-card__title {
-    margin: 0;
-    font-size: 1.05rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--maroon);
-    overflow-wrap: anywhere;
-}
-.podcast-card__player {
-    display: block;
-    width: 100%;
-    height: 152px;
-    border: 0;
-    border-radius: 8px;
-    background: var(--lav);
-}
-.podcast-card__desc {
-    margin: 0;
-    font-size: .9rem;
-    line-height: 1.5;
-    color: var(--ink);
-    overflow-wrap: anywhere;
-}
-
 @media (max-width: 575.98px) {
-    .listen-page { padding: 2rem 0 3.5rem; }
-    .listen-section + .listen-section { margin-top: 2.5rem; }
-    .podcast-card { box-shadow: 4px 4px 0 var(--ink); }
+    .listen-segments { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem .75rem; margin-top: 1.5rem; }
 }
-
-.podcast-card .read-more {
-    align-self: flex-start;
-    min-height: 44px;
-    padding: .5rem 1.1rem;
-    font: 600 .9rem var(--font-body, "Poppins", sans-serif);
-    color: var(--yellow);
-    background: var(--maroon);
-    border: 3px solid var(--ink);
-    border-radius: 999px;
-    cursor: pointer;
-}
-.podcast-card .read-more[hidden] { display: none; }
-.podcast-card .read-more:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }

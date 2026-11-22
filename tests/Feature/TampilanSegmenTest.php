@@ -48,7 +48,8 @@ test('segmen tanpa episode tetap terbuka dengan pesan kosong', function () {
 
     $this->get('/listen/content/'.$content->id)
         ->assertOk()
-        ->assertSee('Belum ada episode.')
+        ->assertSee('Belum ada episode di segmen ini.')
+        ->assertSee('Episode baru akan tampil di sini setelah diunggah.')
         ->assertDontSee('class="read-more"', false);
 });
 
@@ -66,4 +67,30 @@ test('segmen hanya menampilkan episode miliknya dan meng-escape deskripsi', func
 
 test('segmen yang tidak ada mengembalikan 404', function () {
     $this->get('/listen/content/999999')->assertNotFound();
+});
+
+test('segmen memakai hero polaroid sky, pil jumlah episode, dan band kuning untuk episode', function () {
+    $content = Content::factory()->create(['title' => 'Segmen Hero', 'description' => 'Deskripsi segmen hero']);
+    Episode::factory()->count(2)->create(['id_content' => $content->id]);
+
+    $html = $this->get('/listen/content/'.$content->id)->assertOk()->getContent();
+
+    expect($html)
+        ->toContain('band band--sky segment-hero')
+        ->toContain('segment-polaroid__tape')
+        ->toContain('segment-polaroid__caption')
+        ->toContain('2 Episode')
+        ->toContain('Deskripsi segmen hero')
+        ->toContain('band band--yellow segment-episodes')
+        ->toContain('<h4 class="podcast-card__label">Deskripsi</h4>')
+        ->toContain('assets/css/pages/episodes.css')
+        ->not->toContain('pages/listen.css');
+});
+
+test('segmen tanpa deskripsi tidak merender paragraf deskripsi hero', function () {
+    $content = Content::factory()->create(['description' => '']);
+
+    $this->get('/listen/content/'.$content->id)
+        ->assertOk()
+        ->assertDontSee('segment-hero__desc', false);
 });

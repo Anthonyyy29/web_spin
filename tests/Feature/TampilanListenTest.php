@@ -3,6 +3,7 @@
 use App\Models\Content;
 use App\Models\Episode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Blade;
 
 uses(RefreshDatabase::class);
 
@@ -86,4 +87,42 @@ test('listen merender tombol read-more dan memuat skripnya', function () {
 
 test('listen tanpa episode tetap terbuka tanpa tombol read-more', function () {
     $this->get('/listen')->assertOk()->assertDontSee('class="read-more"', false);
+});
+
+test('listen memakai band sky untuk segmen dan band kuning untuk episode terbaru', function () {
+    Content::factory()->count(2)->create();
+    Episode::factory()->create();
+
+    $html = $this->get('/listen')->assertOk()->getContent();
+
+    expect($html)
+        ->toContain('band band--sky listen-band')
+        ->toContain('band band--yellow listen-band')
+        ->toContain('class="listen-segments" id="podcast-gallery-listen"')
+        ->toContain('assets/css/pages/episodes.css')
+        ->toContain('class="podcast-card__player"')
+        ->toContain('<h4 class="podcast-card__label">Deskripsi</h4>');
+});
+
+test('mode pencarian hanya merender band kuning dengan judul Result Podcast', function () {
+    Episode::factory()->create(['title' => 'Episode Cari Band']);
+
+    $html = $this->get('/listen/search?query=Cari+Band')->assertOk()->getContent();
+
+    expect($html)
+        ->toContain('band band--yellow listen-band')
+        ->not->toContain('band--sky listen-band');
+});
+
+test('komponen kartu episode merender judul, pemutar, label, deskripsi, dan tombol', function () {
+    $html = Blade::render('<x-public.episode-card :episode="$episode" />', [
+        'episode' => ['title' => 'Judul <i>x</i>', 'audio' => 'https://example.test/a', 'description' => 'Isi deskripsi'],
+    ]);
+
+    expect($html)
+        ->toContain('class="podcast-card"')
+        ->toContain('Judul &lt;i&gt;x&lt;/i&gt;')
+        ->toContain('src="https://example.test/a"')
+        ->toContain('Isi deskripsi')
+        ->toContain('class="read-more" hidden');
 });

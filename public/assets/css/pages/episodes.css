@@ -1,0 +1,113 @@
+/* Dipakai Listen dan Segmen: lebar isi, judul seksi, kartu episode (Figma 31:2167, 31:5007), keadaan kosong (31:5595) */
+.episodes-wrap { width: min(1312px, 100% - 128px); margin-inline: auto; }
+
+.episodes-title,
+.listen-title { font-size: clamp(2.25rem, 4.2vw, 3.75rem); max-width: 100%; overflow-wrap: anywhere; }
+
+.podcast-container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.25rem;
+    margin-top: 2.5rem;
+}
+.podcast-container > .podcast-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+.podcast-card {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: .75rem;
+    padding: 1rem;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.podcast-card__title {
+    margin: 0;
+    font-size: .95rem;
+    font-weight: 700;
+    line-height: 1.25;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+/* Zona pemutar: kapsul lavender ber-border ink; isinya pemutar Spotify asli */
+.podcast-card__player {
+    width: 100%;
+    padding: 4px;
+    background: var(--lav);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    overflow: hidden;
+}
+.podcast-card__player iframe {
+    display: block;
+    width: 100%;
+    height: 80px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+}
+.podcast-card__label {
+    margin: .25rem 0 0;
+    font-size: .875rem;
+    font-weight: 700;
+    color: var(--maroon);
+}
+.podcast-card__desc {
+    margin: 0;
+    font-size: .8125rem;
+    line-height: 1.6;
+    color: var(--ink);
+    overflow-wrap: anywhere;
+}
+.podcast-card .read-more {
+    min-height: 36px;
+    padding: .45rem 1.1rem;
+    font: 700 .6875rem var(--font-body, "Poppins", sans-serif);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--yellow);
+    background: var(--maroon);
+    border: 2px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--ink);
+    cursor: pointer;
+}
+.podcast-card .read-more[hidden] { display: none; }
+.podcast-card .read-more:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+
+.listen-empty { margin: 1.5rem 0 0; font-weight: 700; color: var(--ink); }
+
+/* Keadaan kosong segmen (Figma 31:5595) */
+.episodes-empty {
+    margin-top: 2.5rem;
+    padding: 2.5rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: .5rem;
+    text-align: center;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.episodes-empty__disc {
+    width: 64px;
+    height: 64px;
+    margin-bottom: .75rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--ink) 0 9px, var(--lav) 10px);
+}
+.episodes-empty__title { margin: 0; font-size: .9375rem; font-weight: 700; color: var(--maroon); }
+.episodes-empty__text { margin: 0; font-size: .875rem; color: var(--ink); }
+
+@media (max-width: 575.98px) {
+    .episodes-wrap { width: calc(100% - 32px); }
+    .podcast-container { grid-template-columns: minmax(0, 1fr); gap: 1rem; margin-top: 1.5rem; }
+    .podcast-card { box-shadow: 4px 4px 0 var(--ink); }
+    .podcast-card .read-more { min-height: 44px; }
+    .episodes-empty { margin-top: 1.5rem; box-shadow: 4px 4px 0 var(--ink); }
+}
