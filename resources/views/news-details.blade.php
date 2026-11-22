@@ -7,11 +7,11 @@
         <link rel="stylesheet" href="{{ asset('assets/css/pages/news.css') }}">
     @endpush
 
-    <x-public.page-header title="News" :crumbs="[['Home', url('/home')], ['News', url('/news')], [$news['title'], null]]" />
+    <x-public.page-header title="News" :crumbs="[['Home', route('home')], ['News', route('news')], [$news['title'], null]]" />
 
-    <div class="news-page">
-        <div class="container">
-            <x-public.news-categories :categories="$categoryList" />
+    <div class="news-page news-page--detail band--sky">
+        <div class="news-wrap">
+            <x-public.news-categories :categories="$categoryList" :active="$news['category'] ?? null" :show-all="false" :plain="true" />
 
             <article class="news-detail">
                 <div class="news-detail__media">

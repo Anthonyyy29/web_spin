@@ -103,8 +103,9 @@ a { color: var(--maroon); }
 .pill--yellow { background: var(--yellow); color: var(--maroon); }
 .pill--pink { background: var(--pink); color: var(--ink); }
 .pill--sky { background: var(--sky); color: var(--ink); }
+.pill--cream { background: var(--cream); color: var(--maroon); }
 .pill--maroon:hover { color: var(--yellow); }
-.pill--yellow:hover { color: var(--maroon); }
+.pill--yellow:hover, .pill--cream:hover { color: var(--maroon); }
 .pill--pink:hover, .pill--sky:hover { color: var(--ink); }
 
 /* Kartu program (Figma 17:5 desktop, 29:147 mobile) */
