@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Crew;
+use App\Models\RfidCrew;
 use App\Models\User;
 use Database\Seeders\ProgramCrewSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -66,4 +67,14 @@ test('seeder mengisi jabatan tambahan tiga anggota berjabatan ganda', function (
             'Noval Rasyah Kurnia Putra' => 'Bendahara',
             'Shafa Dhiya Raihanah' => 'Bendahara',
         ]);
+});
+
+test('seeder mendaftarkan 79 kartu RFID ke crew dan aman dijalankan ulang', function () {
+    $this->seed();
+    $this->seed();
+
+    expect(RfidCrew::count())->toBe(79)
+        ->and(RfidCrew::find('1859664257')->crew->name)->toBe('Nurul Afifah Azzahra')
+        ->and(RfidCrew::whereNull('crew_id')->count())->toBe(0)
+        ->and(RfidCrew::distinct('crew_id')->count('crew_id'))->toBe(79);
 });
