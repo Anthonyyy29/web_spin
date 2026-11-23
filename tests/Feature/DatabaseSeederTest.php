@@ -10,19 +10,19 @@ use Illuminate\Support\Facades\Schema;
 
 uses(RefreshDatabase::class);
 
-test('seeder membuat dua akun yang bisa dipakai login', function (string $username, string $role) {
+test('seeder membuat dua akun yang bisa dipakai login', function (string $username, string $role, string $password) {
     $this->seed();
 
     $user = User::firstWhere('username', $username);
     expect($user->role)->toBe($role)
-        ->and($user->getRawOriginal('password'))->not->toBe('password')
-        ->and(Hash::check('password', $user->password))->toBeTrue();
+        ->and($user->getRawOriginal('password'))->not->toBe($password)
+        ->and(Hash::check($password, $user->password))->toBeTrue();
 
-    $this->post('/login/checklogin', ['username' => $username, 'password' => 'password'])
+    $this->post('/login/checklogin', ['username' => $username, 'password' => $password])
         ->assertRedirect('/dashboard');
 })->with([
-    ['admin', 'admin'],
-    ['hr', 'hr'],
+    ['admin', 'admin', 'password'],
+    ['hr', 'hr', 'hrtetapsemangat00'],
 ]);
 
 test('seeder aman dijalankan dua kali', function () {

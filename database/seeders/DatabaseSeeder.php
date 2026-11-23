@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     {
         $akun = [
             ['username' => 'admin', 'password' => 'password', 'role' => 'admin'],
-            ['username' => 'hr', 'password' => 'password', 'role' => 'hr'],
+            ['username' => 'hr', 'password' => 'hrtetapsemangat00', 'role' => 'hr'],
         ];
 
         foreach ($akun as $data) {
