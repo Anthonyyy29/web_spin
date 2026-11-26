@@ -32,30 +32,45 @@ a { color: var(--maroon); }
     box-shadow: 0 0 0 6px var(--yellow);
 }
 
-/* Judul stiker */
+/* Judul stiker — dua lapis seperti Figma (16:37 teks belakang, 16:38 teks depan) */
 .sticker {
-    display: inline-block;
+    display: inline-grid;
     margin: 0;
+    padding: .06em .12em;
     font-family: var(--font-title);
     font-weight: 400;
     line-height: 1.05;
     text-transform: uppercase;
     letter-spacing: .02em;
-    color: var(--yellow);
-    -webkit-text-stroke: .14em var(--orange-deep);
-    paint-order: stroke fill;
-    text-shadow:
-        0 .06em 0 var(--cream),
-        0 .12em 0 var(--cream),
-        .06em .12em 0 var(--cream),
-        -.06em .12em 0 var(--cream),
-        .08em .2em 0 var(--ink),
-        0 .2em 0 var(--ink);
+    max-width: 100%;
+    overflow: visible;
 }
-.sticker--lg { font-size: clamp(2.6rem, 8vw, 5.5rem); }
-.sticker--md { font-size: clamp(2rem, 5vw, 3.4rem); }
-.sticker--sm { font-size: clamp(1.4rem, 3.5vw, 2rem); }
-.sticker--sky { color: var(--sky); }
+.sticker > span { grid-area: 1 / 1; }
+.sticker__back {
+    color: var(--cream);
+    -webkit-text-stroke: .231em var(--cream);
+    paint-order: stroke fill;
+    text-shadow: .029em .038em 0 var(--ink);
+}
+.sticker__front {
+    color: var(--yellow);
+    -webkit-text-stroke: .058em var(--orange-deep);
+    paint-order: stroke fill;
+}
+.sticker--sky .sticker__front { color: var(--sky); }
+
+/* HP dulu, desktop menimpa. Urutan jangan dibalik. */
+.sticker--xl { font-size: 2.375rem; }   /* 38 */
+.sticker--lg { font-size: 2.375rem; }   /* 38 */
+.sticker--md { font-size: 2.375rem; }   /* 38 */
+.sticker--sm { font-size: 2rem; }       /* 32 */
+
+@media (min-width: 768px) {
+    .sticker--xl { font-size: 6.5rem; }    /* 104 */
+    .sticker--lg { font-size: 3.75rem; }   /* 60 */
+    .sticker--md { font-size: 2.375rem; }  /* 38 */
+    .sticker--sm { font-size: 2.375rem; }  /* 38 */
+}
 
 /* Pita warna di belakang judul stiker (Figma: band sky/kuning/pink/lavender) */
 .band { padding: 3rem 0; background: var(--cream); }
@@ -67,6 +82,17 @@ a { color: var(--maroon); }
     .band { padding: 4.5rem 0; }
 }
 
+/* Kontainer publik seragam: Figma memakai jarak 64px di desktop, 16px di HP */
+.spin-container {
+    width: 100%;
+    max-width: 1440px;
+    margin-inline: auto;
+    padding-inline: 1rem;
+}
+@media (min-width: 768px) {
+    .spin-container { padding-inline: 64px; }
+}
+
 /* Potongan logo (jpg persegi) menjadi persegi panjang putih seperti Figma */
 .logo-crop {
     display: block;
@@ -76,26 +102,28 @@ a { color: var(--maroon); }
 }
 .logo-crop img { display: block; width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); }
 
-/* Tombol pil */
+/* Tombol pil — tier M (default) dan L, sesuai Komponen/Pil di Figma */
 .pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: .5rem;
-    min-height: 44px;
-    padding: .7rem 1.6rem;
+    min-height: 45px;
+    padding: 9px 22px;
     border: 3px solid var(--ink);
     border-radius: 999px;
     box-shadow: 0 5px 0 var(--ink);
     font-family: "Poppins", sans-serif;
     font-weight: 700;
-    font-size: .95rem;
+    font-size: .875rem;
     letter-spacing: .08em;
     text-transform: uppercase;
     text-decoration: none;
     cursor: pointer;
     transition: transform .12s, box-shadow .12s;
 }
+.pill--l { min-height: 55px; padding: 14px 34px; }
+.pill--m { min-height: 45px; padding: 9px 22px; }
 .pill:focus-visible { outline: 3px solid var(--yellow); outline-offset: 4px; box-shadow: 0 5px 0 var(--ink), 0 0 0 3px var(--ink); }
 .pill:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--ink); }
 .pill:active { transform: translateY(5px); box-shadow: 0 0 0 var(--ink); }

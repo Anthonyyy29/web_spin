@@ -33,8 +33,26 @@ test('footer memuat identitas dan kontak', function () {
         ->assertSee('publicrelations.strfm@gmail.com');
 });
 
-test('pesan kilat berkutip tetap utuh di skrip', function () {
-    $this->withSession(['error' => 'kata "kutip" dan \\ garis'])
+test('stiker punya dua lapisan teks dan lapisan belakang tidak dibacakan', function () {
+    $view = $this->blade('<x-public.sticker size="xl">SPIN THE RADIO</x-public.sticker>');
+
+    $view->assertSee('sticker--xl', false)
+        ->assertSee('sticker__back', false)
+        ->assertSee('sticker__front', false)
+        ->assertSee('aria-hidden="true"', false);
+
+    expect(substr_count((string) $view, 'SPIN THE RADIO'))->toBe(2);
+});
+
+test('pil punya tier ukuran', function () {
+    $this->blade('<x-public.pill size="l">Masuk</x-public.pill>')
+        ->assertSee('pill--l', false);
+
+    $this->blade('<x-public.pill>Batal</x-public.pill>')
+        ->assertSee('pill--m', false);
+});
+
+test('pesan kilat berkutip tetap utuh di skrip', function () {    $this->withSession(['error' => 'kata "kutip" dan \\ garis'])
         ->blade('<x-layouts.public title="Uji">isi</x-layouts.public>')
         ->assertSee(json_encode('kata "kutip" dan \\ garis', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT), false);
 });
