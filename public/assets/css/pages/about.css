@@ -3,12 +3,12 @@
 .about-band { padding: 2.5rem 0; }
 .about-band .sticker { margin: 0 0 2rem; font-size: 1.875rem; }
 
-/* Kartu tunggal: sampul kiri, teks kanan */
+/* Kartu tunggal: sampul kiri, teks kanan (Figma 31:3423) */
 .about-card {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     border: 3px solid var(--ink);
-    border-radius: 12px;
+    border-radius: 14px;
     box-shadow: 6px 6px 0 var(--ink);
     background: var(--cream);
     overflow: hidden;
@@ -25,8 +25,8 @@
 
 .about-tag {
     margin: .5rem 0 1rem;
-    min-height: 0;
-    padding: .8rem 1.5rem;
+    min-height: 45px;
+    padding: 9px 22px;
     font-size: .875rem;
     line-height: 1;
     pointer-events: none;
@@ -132,22 +132,28 @@
 @media (min-width: 768px) {
     .about-band { padding: 4.5rem 0; }
     .about-band .sticker { font-size: 2.375rem; margin-bottom: 2rem; }
-    .about-card__body .sticker { margin-bottom: 1.5rem; }
-    .about-card { grid-template-columns: minmax(0, 440fr) minmax(0, 866fr); }
-    .about-card__cover { height: auto; border-bottom: 0; border-right: 3px solid var(--ink); }
-    .about-card__cover { position: relative; }
+    .about-card { grid-template-columns: 440fr 866fr; }
+    .about-card__cover { height: auto; border-bottom: 0; border-right: 3px solid var(--ink); position: relative; }
     .about-card__cover img { position: absolute; inset: 0; }
-    .about-card__body { padding: 2.5rem 2.75rem 2.9rem; }
-    .about-card__text { margin-bottom: 1.25rem; }
-    .about-tag { margin-top: .75rem; }
-    .about-card__list { gap: .75rem; }
+    /* Figma 31:3427: padding 40/44, jarak antar blok 20 (gap, bukan margin) */
+    .about-card__body {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        padding: 40px 44px;
+    }
+    .about-card__body > * { margin: 0; }
+    .about-card__body .sticker { align-self: flex-start; }
+    .about-card__text { margin: 0; }
+    .about-tag { align-self: flex-start; margin: 0; }
+    .about-card__list { gap: 12px; }
     .about-partners__item { height: 110px; }
     .about-partners__hint { font-size: .75rem; }
 }
 @media (min-width: 992px) {
-    .about-contact__row { grid-template-columns: minmax(0, 600fr) minmax(0, 680fr); gap: 2rem; }
+    .about-contact__row { grid-template-columns: minmax(0, 600fr) minmax(0, 680fr); gap: 32px; }
     .about-map { aspect-ratio: auto; min-height: 420px; }
-    .about-form { padding: 2.5rem 2.7rem 2.5rem; }
+    .about-form { padding: 36px 40px; }
 }
 @media (max-width: 575.98px) {
     .about-card,
