@@ -9,34 +9,42 @@
 .login-card {
     width: 100%;
     max-width: 440px;
-    padding: 2.1rem 2.1rem 2.25rem;
+    padding: 40px;
     border: 2px solid var(--ink);
-    border-radius: 22px;
+    border-radius: 16px;
     background: var(--cream);
     color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
 }
-.login-card__logo { width: 220px; height: 150px; margin: 0 auto 1.5rem; border-radius: 14px; }
+.login-card__logo { width: 220px; height: 150px; margin: 0 auto; border-radius: 12px; flex: none; }
+/* Figma 36:245: judul + subjudul dalam satu blok berjarak 4 */
+.login-card__heading { display: flex; flex-direction: column; gap: 4px; }
 .login-card__title {
     margin: 0;
     font-family: "Poppins", sans-serif;
     font-weight: 700;
     font-size: 1.75rem;
-    line-height: 1.2;
+    line-height: 1.5;
     text-align: center;
     color: var(--maroon);
 }
-.login-card__subtitle { margin: .5rem 0 1.5rem; text-align: center; font-size: .875rem; }
+.login-card__subtitle { margin: 0; text-align: center; font-size: .875rem; font-weight: 500; line-height: 1.5; }
+/* Figma 36:248: form 356 dengan jarak 16 antar baris */
+.login-card form { display: flex; flex-direction: column; gap: 16px; }
 
-.login-form__group { margin-bottom: 1.5rem; }
-.login-card label { display: block; margin-bottom: .4rem; font-size: .75rem; font-weight: 700; letter-spacing: .04em; }
+/* Figma 36:249: tiap grup 85 px = label 20 + 6 + kolom 51 + 8 bawah */
+.login-form__group { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-bottom: 8px; }
+.login-card label { display: block; font-size: .8125rem; font-weight: 800; line-height: 20px; letter-spacing: 0; }
 .login-card input[type="text"],
 .login-card input[type="password"] {
     display: block;
     width: 100%;
-    min-height: 50px;
-    padding: .6rem 1rem;
+    min-height: 51px;
+    padding: 12px 16px;
     border: 3px solid var(--ink);
-    border-radius: 16px;
+    border-radius: 14px;
     background: var(--cream);
     color: var(--ink);
     font: inherit;
@@ -48,15 +56,15 @@
     border-color: var(--maroon);
     box-shadow: 0 0 0 4px var(--pink);
 }
-.login-form__submit { width: 100%; min-height: 52px; margin-top: .5rem; }
-.login-form__home { margin: 1.25rem 0 0; text-align: center; font-size: .875rem; }
+.login-form__submit { width: 100%; margin: 0; }
+.login-form__home { margin: 0; text-align: center; font-size: .875rem; font-weight: 500; line-height: 21px; }
 .login-form__home a {
-    display: inline-block;
-    min-width: 44px;
-    min-height: 44px;
-    line-height: 44px;
-    padding: 0 .5rem;
-    font-weight: 700;
+    display: inline;
+    min-width: 0;
+    min-height: 0;
+    line-height: inherit;
+    padding: 0;
+    font-weight: 500;
     text-decoration: underline;
     color: var(--maroon);
 }
@@ -66,8 +74,8 @@
 @media (max-width: 575.98px) {
     .login-body { border-top-width: 8px; }
     .login-page { padding: 4.9rem 16px 2rem; }
-    .login-card { padding: 1.5rem 1.6rem 1.75rem; }
+    .login-card { padding: 32px 24px; }
     .login-card__logo { width: 220px; height: 150px; }
     .login-card__subtitle { font-size: .875rem; }
-    .login-card label { font-size: .8rem; }
+    .login-card label { font-size: .8125rem; }
 }

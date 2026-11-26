@@ -8,8 +8,10 @@
             <div class="login-card__logo logo-crop">
                 <img src="{{ asset('assets/img/logo-strfm.jpg') }}" alt="Logo Spin The Radio FM" width="320" height="320">
             </div>
-            <h1 id="login-title" class="login-card__title">Login</h1>
-            <p class="login-card__subtitle">Masuk untuk mengelola Spin The Radio FM</p>
+            <div class="login-card__heading">
+                <h1 id="login-title" class="login-card__title">Login</h1>
+                <p class="login-card__subtitle">Masuk untuk mengelola Spin The Radio FM</p>
+            </div>
             <form action="{{ url('/login/checklogin') }}" method="post">
                 @csrf
                 <input type="hidden" name="id" value="1">
@@ -21,9 +23,9 @@
                     <label for="password">Password</label>
                     <input type="password" name="password" id="password" placeholder="Your Password" autocomplete="current-password">
                 </div>
-                <x-public.pill type="submit" class="login-form__submit">Login</x-public.pill>
-                <p class="login-form__home">Return Home <a href="{{ url('/') }}">Here</a></p>
+                <x-public.pill type="submit" size="l" class="login-form__submit">Login</x-public.pill>
             </form>
+            <p class="login-form__home">Return Home <a href="{{ url('/') }}">Here</a></p>
         </div>
         <p class="login-copy">&copy; {{ now()->year }} Spin The Radio FM</p>
     </section>
