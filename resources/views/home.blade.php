@@ -16,7 +16,7 @@
         <svg class="home-hero__burst home-hero__burst--orange" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,4.7 59.3,21.5 77.3,12.4 74.3,32.4 94.7,35.5 80.0,50.0 96.1,65.0 74.3,67.7 77.3,87.6 59.2,78.5 50.0,98.2 40.7,78.5 26.8,81.9 25.7,67.6 8.4,63.5 20.0,50.0 3.9,35.0 25.7,32.3 23.2,13.1 40.8,21.5" fill="currentColor" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>
         <svg class="home-hero__burst home-hero__burst--orange-left" viewBox="0 0 100 100" aria-hidden="true" focusable="false"><polygon points="50.0,4.7 59.3,21.5 77.3,12.4 74.3,32.4 94.7,35.5 80.0,50.0 96.1,65.0 74.3,67.7 77.3,87.6 59.2,78.5 50.0,98.2 40.7,78.5 26.8,81.9 25.7,67.6 8.4,63.5 20.0,50.0 3.9,35.0 25.7,32.3 23.2,13.1 40.8,21.5" fill="currentColor" stroke="var(--ink)" stroke-width="2" stroke-linejoin="round"/></svg>
 
-        <div class="container home-hero__inner">
+        <div class="spin-container home-hero__inner">
             <div class="home-hero__text">
                 <x-public.sticker tag="h1" size="lg">SPIN THE RADIO</x-public.sticker>
                 <p class="home-hero__tagline">Voice, Inspire, Action!</p>
@@ -50,7 +50,7 @@
 
     <section class="home-section home-podcast" aria-labelledby="podcast-title">
         <div class="home-section__dots home-section__dots--left halftone" aria-hidden="true"></div>
-        <div class="container position-relative">
+        <div class="spin-container position-relative">
             <div class="home-section__head">
                 <x-public.sticker tag="h2" size="md" id="podcast-title">Our Podcast</x-public.sticker>
                 <x-public.pill :href="route('listen')" tone="maroon" class="home-section__more">Lihat semua</x-public.pill>
@@ -59,7 +59,7 @@
             @if ($content->isEmpty())
                 <p class="home-empty">Belum ada podcast.</p>
             @else
-                <div class="row g-4 mt-2" id="podcast-gallery">
+                <div class="row g-3 mt-2" id="podcast-gallery">
                     @foreach ($content as $podcast)
                         <div class="col-6 col-lg-3">
                             <x-public.program-card
@@ -83,7 +83,7 @@
 
     <section class="home-section home-crew" aria-labelledby="crew-title">
         <div class="home-section__dots home-section__dots--right halftone" aria-hidden="true"></div>
-        <div class="container position-relative">
+        <div class="spin-container position-relative">
             <x-public.sticker tag="h2" size="md" tone="sky" id="crew-title">Our Crew</x-public.sticker>
 
             @if ($crew->isEmpty())

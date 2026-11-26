@@ -26,6 +26,7 @@
                                 :image="$content['image']"
                                 :title="$content['title']"
                                 :number="$loop->iteration"
+                                :episode-count="$content->episodes_count ?? null"
                                 :tone="$programTones[$loop->index % 4]"
                             />
                         @endforeach

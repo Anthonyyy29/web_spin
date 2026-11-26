@@ -139,12 +139,12 @@ a { color: var(--maroon); }
 /* Kartu program (Figma 17:5 desktop, 29:147 mobile) */
 .program-card {
     display: grid;
-    grid-template-columns: 40px minmax(0, 1fr);
+    grid-template-columns: 44px minmax(0, 1fr);
     grid-template-areas: "strip frame" "strip row";
     grid-template-rows: auto 1fr;
     gap: 8px;
     height: 100%;
-    padding: 6px;
+    padding: 3px;
     background: var(--cream);
     border: 3px solid var(--ink);
     border-radius: 4px;
@@ -164,7 +164,7 @@ a { color: var(--maroon); }
     background: var(--maroon);
     color: var(--yellow);
     font-weight: 800;
-    font-size: .8rem;
+    font-size: .9375rem;
     letter-spacing: .2em;
     writing-mode: vertical-rl;
     text-orientation: upright;
@@ -173,7 +173,7 @@ a { color: var(--maroon); }
 .program-card__frame {
     grid-area: frame;
     display: block;
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 237 / 250;
     background: var(--yellow);
     padding: 6px;
     overflow: hidden;
@@ -184,25 +184,26 @@ a { color: var(--maroon); }
 .program-card__ph--lav { background: var(--lav); }
 .program-card__ph--green { background: var(--green); }
 .program-card__ph--orange { background: var(--orange-deep); }
-.program-card__row { grid-area: row; display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; min-width: 0; padding: 0 2px 2px; }
+.program-card__row { grid-area: row; display: flex; align-items: flex-start; justify-content: space-between; gap: .5rem; min-width: 0; padding: 6px 5px 3px; }
 .program-card__num {
     flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
+    width: 42px;
+    height: 42px;
     border: 2px solid var(--ink);
     border-radius: 50%;
     background: var(--maroon);
     color: var(--yellow);
     font-weight: 800;
+    font-size: 1.125rem;
     align-self: flex-end;
 }
 .program-card__text { display: flex; flex-direction: column; min-width: 0; line-height: 1.25; }
 .program-card__title {
     overflow-wrap: break-word;
-    font-size: .95rem;
+    font-size: .875rem;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     -webkit-box-orient: vertical;
@@ -211,16 +212,26 @@ a { color: var(--maroon); }
 .program-card__sub { color: var(--ink); font-size: .75rem; font-weight: 500; }
 .program-card__sub-short { display: none; }
 @media (max-width: 575.98px) {
-    .program-card { grid-template-columns: 28px minmax(0, 1fr); gap: 6px; padding: 5px; box-shadow: 4px 4px 0 var(--ink); }
-    .program-card__strip { font-size: .6rem; letter-spacing: .15em; }
-    .program-card__frame { padding: 4px; }
-    .program-card__row { position: relative; display: block; padding: 0 0 2px; }
-    .program-card__row:not(:has(.program-card__sub)) { padding-bottom: 32px; }
-    .program-card__num { position: absolute; right: 0; bottom: 0; width: 28px; height: 28px; font-size: .8rem; }
+    /* Figma 29:147: kartu 173×235, strip 26, gambar 123×150 */
+    #podcast-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-inline: 0; }
+    #podcast-gallery > [class*="col-"] { display: contents; }
+    .program-card { grid-template-columns: 26px minmax(0, 1fr); gap: 0; padding: 3px; box-shadow: 4px 4px 0 var(--ink); }
+    .program-card__strip { font-size: .625rem; letter-spacing: .15em; }
+    .program-card__frame { aspect-ratio: auto; padding: 6px 6px 0; }
+    .program-card__frame img,
+    .program-card__ph { height: auto; aspect-ratio: 123 / 150; object-fit: cover; }
+    .program-card__row { position: relative; display: block; min-height: 59px; margin-top: 8px; padding: 0 6px 6px; }
+    .program-card__row:not(:has(.program-card__sub)) { padding-bottom: 34px; }
+    .program-card__num { position: absolute; right: 6px; bottom: 6px; width: 28px; height: 28px; font-size: .8rem; }
     .program-card__sub { display: block; padding-right: 34px; }
     .program-card__title { font-size: .8rem; }
     .program-card__sub-long { display: none; }
     .program-card__sub-short { display: inline; }
+}
+@media (min-width: 992px) {
+    /* Figma 17:5: 4 kartu 309–310 dengan jarak 24 */
+    #podcast-gallery { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-inline: 0; }
+    #podcast-gallery > [class*="col-"] { display: contents; }
 }
 
 /* Film strip */

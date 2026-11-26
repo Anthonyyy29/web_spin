@@ -2,9 +2,37 @@
 
 use App\Models\Content;
 use App\Models\Crew;
+use App\Models\Episode;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 
 uses(RefreshDatabase::class);
+
+test('kartu podcast menampilkan jumlah episode terbaru', function () {
+    $content = Content::factory()->create();
+    Episode::factory()->count(3)->create(['id_content' => $content->id]);
+
+    $this->get('/home')
+        ->assertOk()
+        ->assertSee('Episode terbaru', false)
+        ->assertSee('3 episode', false);
+});
+
+test('kartu podcast tanpa episode tetap menampilkan sub judul nol', function () {
+    Content::factory()->count(4)->create();
+
+    $this->get('/home')
+        ->assertOk()
+        ->assertSee('0 episode', false);
+});
+
+test('listen menampilkan jumlah episode pada kartu segmen', function () {
+    $content = Content::factory()->create();
+    Episode::factory()->count(2)->create(['id_content' => $content->id]);
+
+    $this->get('/listen')
+        ->assertOk()
+        ->assertSee('2 episode', false);
+});
 
 test('home menampilkan crew terurut jabatan dalam carousel', function () {
     $roles = array_keys(Crew::ROLES);
