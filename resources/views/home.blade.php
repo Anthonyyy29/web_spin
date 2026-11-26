@@ -18,15 +18,15 @@
 
         <div class="spin-container home-hero__inner">
             <div class="home-hero__text">
-                <x-public.sticker tag="h1" size="lg">SPIN THE RADIO</x-public.sticker>
+                <x-public.sticker tag="h1" size="xl">SPIN THE RADIO</x-public.sticker>
                 <p class="home-hero__tagline">Voice, Inspire, Action!</p>
                 <p class="home-hero__lead">
                     Radio kampus Universitas Esa Unggul.<br>
                     Suara anak kampus, didengar di mana saja.
                 </p>
                 <div class="home-hero__cta">
-                    <x-public.pill :href="route('listen')" tone="maroon">Lihat podcast</x-public.pill>
-                    <x-public.pill :href="route('listen')" tone="pink">Listen</x-public.pill>
+                    <x-public.pill :href="route('listen')" tone="maroon" size="l">Lihat podcast</x-public.pill>
+                    <x-public.pill :href="route('listen')" tone="pink" size="l">Listen</x-public.pill>
                 </div>
             </div>
         </div>
