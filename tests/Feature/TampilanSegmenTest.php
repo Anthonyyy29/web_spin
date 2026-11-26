@@ -38,7 +38,7 @@ test('segmen merender tombol read-more dan memuat skripnya', function () {
 
     $this->get('/listen/content/'.$content->id)
         ->assertOk()
-        ->assertSee('class="read-more"', false)
+        ->assertSee('class="read-more pill pill--maroon pill--m"', false)
         ->assertSee('Lihat Selengkapnya')
         ->assertSee('assets/js/episode-readmore.js', false);
 });
@@ -50,7 +50,7 @@ test('segmen tanpa episode tetap terbuka dengan pesan kosong', function () {
         ->assertOk()
         ->assertSee('Belum ada episode di segmen ini.')
         ->assertSee('Episode baru akan tampil di sini setelah diunggah.')
-        ->assertDontSee('class="read-more"', false);
+        ->assertDontSee('class="read-more', false);
 });
 
 test('segmen hanya menampilkan episode miliknya dan meng-escape deskripsi', function () {

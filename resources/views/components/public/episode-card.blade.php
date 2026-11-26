@@ -6,5 +6,5 @@
     </div>
     <h4 class="podcast-card__label">Deskripsi</h4>
     <p class="podcast-card__desc">{{ $episode['description'] }}</p>
-    <button type="button" class="read-more" hidden>Lihat Selengkapnya</button>
+    <button type="button" class="read-more pill pill--maroon pill--m" hidden>Lihat Selengkapnya</button>
 </article>

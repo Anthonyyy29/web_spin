@@ -80,13 +80,13 @@ test('listen merender tombol read-more dan memuat skripnya', function () {
 
     $this->get('/listen')
         ->assertOk()
-        ->assertSee('class="read-more"', false)
+        ->assertSee('class="read-more pill pill--maroon pill--m"', false)
         ->assertSee('Lihat Selengkapnya')
         ->assertSee('assets/js/episode-readmore.js', false);
 });
 
 test('listen tanpa episode tetap terbuka tanpa tombol read-more', function () {
-    $this->get('/listen')->assertOk()->assertDontSee('class="read-more"', false);
+    $this->get('/listen')->assertOk()->assertDontSee('class="read-more', false);
 });
 
 test('listen memakai band sky untuk segmen dan band kuning untuk episode terbaru', function () {
@@ -124,5 +124,5 @@ test('komponen kartu episode merender judul, pemutar, label, deskripsi, dan tomb
         ->toContain('Judul &lt;i&gt;x&lt;/i&gt;')
         ->toContain('src="https://example.test/a"')
         ->toContain('Isi deskripsi')
-        ->toContain('class="read-more" hidden');
+        ->toContain('class="read-more pill pill--maroon pill--m" hidden');
 });
