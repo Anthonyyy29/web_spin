@@ -59,14 +59,17 @@
 .login-form__submit { width: 100%; margin: 0; }
 .login-form__home { margin: 0; text-align: center; font-size: .875rem; font-weight: 500; line-height: 21px; }
 .login-form__home a {
+    position: relative;
     display: inline;
-    min-width: 0;
-    min-height: 0;
     line-height: inherit;
     padding: 0;
     font-weight: 500;
     text-decoration: underline;
     color: var(--maroon);
+}
+/* Target sentuh 44px tanpa menambah tinggi kartu */
+@media (max-width: 575.98px) {
+    .login-form__home a::after { content: ""; position: absolute; inset: -12px -8px; }
 }
 .login-form__home a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
 .login-copy { margin: 1.25rem 0 0; font-size: .75rem; text-align: center; }
