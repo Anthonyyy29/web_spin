@@ -8,7 +8,7 @@
     ];
 @endphp
 <nav class="spin-nav navbar navbar-expand-lg sticky-top" aria-label="Navigasi utama">
-    <div class="container spin-nav__inner">
+    <div class="spin-container spin-nav__inner">
         <a class="navbar-brand spin-nav__brand" href="{{ route('home') }}">
             <span class="logo-crop"><img src="{{ asset('assets/img/logo-strfm.jpg') }}" alt="Spin The Radio FM" width="78" height="52"></span>
         </a>

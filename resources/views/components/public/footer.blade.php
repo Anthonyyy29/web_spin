@@ -1,5 +1,5 @@
 <footer class="spin-footer">
-    <div class="container">
+    <div class="spin-container">
         <div class="row gy-4">
             <div class="col-lg-4 col-md-12">
                 <span class="logo-crop spin-footer__logo"><img src="{{ asset('assets/img/logo-strfm.jpg') }}" alt="STRFM Logo" width="140" height="95"></span>

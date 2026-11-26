@@ -52,6 +52,14 @@ test('pil punya tier ukuran', function () {
         ->assertSee('pill--m', false);
 });
 
+test('footer memakai kontainer seragam dan logo tidak diperbesar', function () {
+    $view = $this->blade('<x-layouts.public title="Uji">isi</x-layouts.public>');
+
+    $view->assertSee('spin-footer', false)
+        ->assertSee('spin-container', false)
+        ->assertSee('navbar-brand', false);
+});
+
 test('pesan kilat berkutip tetap utuh di skrip', function () {    $this->withSession(['error' => 'kata "kutip" dan \\ garis'])
         ->blade('<x-layouts.public title="Uji">isi</x-layouts.public>')
         ->assertSee(json_encode('kata "kutip" dan \\ garis', JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_AMP | JSON_HEX_QUOT), false);
