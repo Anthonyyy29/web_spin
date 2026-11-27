@@ -6,6 +6,8 @@
     @php
         $programTones = ['pink', 'lav', 'green', 'orange'];
         $roleTones = ['yellow', 'green', 'sky', 'orange'];
+        // Polaroid hero memakai foto program yang sama dengan kartu podcast di bawah.
+        $heroShots = collect($content)->take(3)->pluck('image')->filter()->values();
     @endphp
 
     <section class="home-hero">
@@ -38,9 +40,14 @@
                 <span class="home-vinyl__groove home-vinyl__groove--b"></span>
                 <span class="home-vinyl__label"><span class="home-vinyl__hole"></span></span>
             </div>
-            <span class="home-polaroid home-polaroid--lav"></span>
-            <span class="home-polaroid home-polaroid--sky"></span>
-            <span class="home-polaroid home-polaroid--green"></span>
+            @foreach (['lav', 'sky', 'green'] as $i => $polaroidTone)
+                @php $shot = $heroShots->get($i); @endphp
+                <span class="home-polaroid home-polaroid--{{ $polaroidTone }}">
+                    @if ($shot)
+                        <img class="home-polaroid__shot" src="{{ asset('assets/uploads/'.$shot) }}" alt="" loading="lazy">
+                    @endif
+                </span>
+            @endforeach
             <svg class="home-hero__star home-hero__star--lg" viewBox="0 0 24 24" focusable="false"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             <svg class="home-hero__star home-hero__star--sm" viewBox="0 0 24 24" focusable="false"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
         </div>

@@ -74,6 +74,13 @@
     box-shadow: 0 4px 0 var(--ink);
 }
 .home-polaroid::before { content: ""; position: absolute; inset: 8% 8% 24%; }
+/* Foto program mengisi jendela polaroid; blok warna tetap jadi cadangan bila foto kosong. */
+.home-polaroid__shot {
+    position: absolute;
+    inset: 8% 8% 24%;
+    display: block;
+    object-fit: cover;
+}
 .home-polaroid--lav { left: 8%; top: 13%; transform: rotate(6deg); }
 .home-polaroid--lav::before { background: var(--lav); }
 .home-polaroid--sky { left: -3%; top: 42%; transform: rotate(-8deg); }
