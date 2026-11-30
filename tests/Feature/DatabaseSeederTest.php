@@ -1,6 +1,7 @@
 <?php
 
 use App\Models\Crew;
+use App\Models\RfidCrew;
 use App\Models\User;
 use Database\Seeders\ProgramCrewSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -9,19 +10,19 @@ use Illuminate\Support\Facades\Schema;
 
 uses(RefreshDatabase::class);
 
-test('seeder membuat dua akun yang bisa dipakai login', function (string $username, string $role) {
+test('seeder membuat dua akun yang bisa dipakai login', function (string $username, string $role, string $password) {
     $this->seed();
 
     $user = User::firstWhere('username', $username);
     expect($user->role)->toBe($role)
-        ->and($user->getRawOriginal('password'))->not->toBe('password')
-        ->and(Hash::check('password', $user->password))->toBeTrue();
+        ->and($user->getRawOriginal('password'))->not->toBe($password)
+        ->and(Hash::check($password, $user->password))->toBeTrue();
 
-    $this->post('/login/checklogin', ['username' => $username, 'password' => 'password'])
+    $this->post('/login/checklogin', ['username' => $username, 'password' => $password])
         ->assertRedirect('/dashboard');
 })->with([
-    ['admin', 'admin'],
-    ['hr', 'hr'],
+    ['admin', 'admin', 'password'],
+    ['hr', 'hr', 'hrtetapsemangat00'],
 ]);
 
 test('seeder aman dijalankan dua kali', function () {
@@ -66,4 +67,14 @@ test('seeder mengisi jabatan tambahan tiga anggota berjabatan ganda', function (
             'Noval Rasyah Kurnia Putra' => 'Bendahara',
             'Shafa Dhiya Raihanah' => 'Bendahara',
         ]);
+});
+
+test('seeder mendaftarkan 79 kartu RFID ke crew dan aman dijalankan ulang', function () {
+    $this->seed();
+    $this->seed();
+
+    expect(RfidCrew::count())->toBe(79)
+        ->and(RfidCrew::find('1859664257')->crew->name)->toBe('Nurul Afifah Azzahra')
+        ->and(RfidCrew::whereNull('crew_id')->count())->toBe(0)
+        ->and(RfidCrew::distinct('crew_id')->count('crew_id'))->toBe(79);
 });

@@ -445,7 +445,7 @@ button:focus, input:focus, textarea:focus {
 .card_Container .card {
   position: relative;
   width: 170px;
-  height: 250px;
+  aspect-ratio: 4 / 5;
   margin: 20px;
   overflow: hidden;
   box-shadow: 0 30px 30px -20px rgba(0, 0, 0, 1),
@@ -480,6 +480,11 @@ button:focus, input:focus, textarea:focus {
   width: 100%;
   height: 100%;
   transition: transform 0.3s ease-in-out;
+}
+
+.imbBx img {
+  object-fit: cover;
+  object-position: top center;
 }
 
 /* Efek gambar zoom saat hover */

@@ -17,21 +17,13 @@ class DatabaseSeeder extends Seeder
     {
         $akun = [
             ['username' => 'admin', 'password' => 'password', 'role' => 'admin'],
-            ['username' => 'hr', 'password' => 'password', 'role' => 'hr'],
+            ['username' => 'hr', 'password' => 'hrtetapsemangat00', 'role' => 'hr'],
         ];
 
         foreach ($akun as $data) {
             User::updateOrCreate(['username' => $data['username']], $data);
         }
 
-        $this->call([
-            CrewSeeder::class,
-            ProgramPodcastSeeder::class,
-            EpisodeSeeder::class,
-            NewsSeeder::class,
-            SponsorSeeder::class,
-            RfidCrewBackupSeeder::class,
-            AbsensiLogBackupSeeder::class,
-        ]);
+        $this->call([CrewSeeder::class, RfidCrewSeeder::class, ProgramPodcastSeeder::class, EpisodeSeeder::class, NewsSeeder::class, SponsorSeeder::class]);
     }
 }
