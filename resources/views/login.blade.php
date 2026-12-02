@@ -1,6 +1,6 @@
 <x-layouts.public title="Login - STRFM Esa Unggul" :standalone="true" body-class="login-body">
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/login.css') }}">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/login.css')">
     @endpush
 
     <section class="login-page" aria-labelledby="login-title">

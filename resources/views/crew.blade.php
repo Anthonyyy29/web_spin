@@ -1,6 +1,6 @@
 <x-layouts.public title="Crew - STRFM Esa Unggul">
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/crew.css') }}">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/crew.css')">
     @endpush
 
     @php

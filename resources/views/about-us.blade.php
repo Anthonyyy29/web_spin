@@ -1,7 +1,7 @@
 <x-layouts.public title="About Us - STRFM Esa Unggul">
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/owl.carousel.min.css') }}">
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/about.css') }}">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/owl.carousel.min.css')">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/about.css')">
     @endpush
 
     <x-public.page-header title="About Us" :crumbs="[['Home', route('home')], ['About Us', null]]" />
@@ -93,8 +93,8 @@
     @endif
 
     @push('scripts')
-        <script src="{{ asset('assets/js/owl.carousel.min.js') }}"></script>
-        <script src="{{ asset('assets/js/sponsors.js') }}"></script>
+        <script src="@versionedAsset('assets/js/owl.carousel.min.js')"></script>
+        <script src="@versionedAsset('assets/js/sponsors.js')"></script>
         @if ($errors->any())
             <script>
                 document.querySelector('.about-form [aria-invalid="true"]')?.focus();

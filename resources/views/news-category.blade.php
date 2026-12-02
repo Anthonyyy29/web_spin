@@ -1,6 +1,6 @@
 <x-layouts.public :title="$activeCategory.' - STRFM Esa Unggul'">
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/news.css') }}">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/news.css')">
     @endpush
 
     <x-public.page-header :title="$activeCategory" :crumbs="[['Home', route('home')], ['News', route('news')], [$activeCategory, null]]" />

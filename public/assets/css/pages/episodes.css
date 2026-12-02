@@ -32,23 +32,14 @@
     color: var(--ink);
     overflow-wrap: anywhere;
 }
-/* Zona pemutar: kapsul lavender ber-border ink; isinya pemutar Spotify asli */
-.podcast-card__player {
-    width: 100%;
-    height: 70px;
-    padding: 2px;
-    background: var(--lav);
-    border: 2px solid var(--ink);
-    border-radius: 40px;
-    overflow: hidden;
-}
+/* Pemutar Spotify tampil apa adanya; tinggi 80px = tata letak ringkas, kurang dari itu kontrolnya terpotong. */
+.podcast-card__player { width: 100%; }
 .podcast-card__player iframe {
     display: block;
     width: 100%;
-    height: 100%;
+    height: 80px;
     border: 0;
-    border-radius: 40px;
-    background: transparent;
+    border-radius: 12px;
 }
 .podcast-card__label {
     margin: 0;

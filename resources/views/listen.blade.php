@@ -1,7 +1,7 @@
 <x-layouts.public title="Listen - STRFM Esa Unggul">
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/episodes.css') }}">
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/listen.css') }}">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/episodes.css')">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/listen.css')">
     @endpush
 
     @php
@@ -53,6 +53,6 @@
     </section>
 
     @push('scripts')
-        <script src="{{ asset('assets/js/episode-readmore.js') }}"></script>
+        <script src="@versionedAsset('assets/js/episode-readmore.js')"></script>
     @endpush
 </x-layouts.public>

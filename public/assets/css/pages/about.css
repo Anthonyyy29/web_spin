@@ -14,10 +14,11 @@
     overflow: hidden;
 }
 .about-card__cover {
-    height: 200px;
+    aspect-ratio: 9 / 16;
     border-bottom: 3px solid var(--ink);
     background: var(--lav);
 }
+/* Sampul poster 9:16: tampil utuh, tidak dipotong. */
 .about-card__cover img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .about-card__body { padding: 1.375rem 1.125rem 1.5rem; }
 .about-card__body .sticker { margin-bottom: 1.25rem; }
@@ -133,8 +134,7 @@
     .about-band { padding: 4.5rem 0; }
     .about-band .sticker { font-size: 2.375rem; margin-bottom: 2rem; }
     .about-card { grid-template-columns: 440fr 866fr; }
-    .about-card__cover { height: auto; border-bottom: 0; border-right: 3px solid var(--ink); position: relative; }
-    .about-card__cover img { position: absolute; inset: 0; }
+    .about-card__cover { border-bottom: 0; border-right: 3px solid var(--ink); }
     /* Figma 31:3427: padding 40/44, jarak antar blok 20 (gap, bukan margin) */
     .about-card__body {
         display: flex;

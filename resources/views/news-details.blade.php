@@ -4,7 +4,7 @@
 @endphp
 <x-layouts.public :title="$news['title'].' - STRFM Esa Unggul'">
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/news.css') }}">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/news.css')">
     @endpush
 
     <x-public.page-header title="News" :crumbs="[['Home', route('home')], ['News', route('news')], [$news['title'], null]]" />

@@ -1,13 +1,11 @@
 <x-layouts.public title="STRFM Esa Unggul">
     @push('styles')
-        <link rel="stylesheet" href="{{ asset('assets/css/pages/home.css') }}">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/home.css')">
     @endpush
 
     @php
         $programTones = ['pink', 'lav', 'green', 'orange'];
         $roleTones = ['yellow', 'green', 'sky', 'orange'];
-        // Polaroid hero memakai foto program yang sama dengan kartu podcast di bawah.
-        $heroShots = collect($content)->take(3)->pluck('image')->filter()->values();
     @endphp
 
     <section class="home-hero">
@@ -40,14 +38,15 @@
                 <span class="home-vinyl__groove home-vinyl__groove--b"></span>
                 <span class="home-vinyl__label"><span class="home-vinyl__hole"></span></span>
             </div>
-            @foreach (['lav', 'sky', 'green'] as $i => $polaroidTone)
-                @php $shot = $heroShots->get($i); @endphp
-                <span class="home-polaroid home-polaroid--{{ $polaroidTone }}">
-                    @if ($shot)
-                        <img class="home-polaroid__shot" src="{{ asset('assets/uploads/'.$shot) }}" alt="" loading="lazy">
-                    @endif
-                </span>
-            @endforeach
+            <span class="home-polaroid home-polaroid--lav">
+                <img class="home-polaroid__shot" src="{{ asset('assets/uploads/program/cakhi.webp') }}" alt="" loading="lazy">
+            </span>
+            <span class="home-polaroid home-polaroid--sky">
+                <img class="home-polaroid__shot" src="{{ asset('assets/uploads/program/bisik-bernada.webp') }}" alt="" loading="lazy">
+            </span>
+            <span class="home-polaroid home-polaroid--green">
+                <img class="home-polaroid__shot" src="{{ asset('assets/uploads/program/k-time.webp') }}" alt="" loading="lazy">
+            </span>
             <svg class="home-hero__star home-hero__star--lg" viewBox="0 0 24 24" focusable="false"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>
             <svg class="home-hero__star home-hero__star--sm" viewBox="0 0 24 24" focusable="false"><path d="M12 2l3 7 7 .6-5.3 4.7 1.6 7.2L12 17.8 5.7 21.5l1.6-7.2L2 9.6 9 9z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/></svg>
         </div>
@@ -126,6 +125,6 @@
     </section>
 
     @push('scripts')
-        <script src="{{ asset('assets/js/crew-carousel.js') }}"></script>
+        <script src="@versionedAsset('assets/js/crew-carousel.js')"></script>
     @endpush
 </x-layouts.public>
