@@ -68,11 +68,17 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
+        const modalElement = document.getElementById("editSponsorModal");
+        const formElement = document.getElementById("editSponsorForm");
+
         document.querySelectorAll(".edit-sponsor").forEach(button => {
             button.addEventListener("click", function(event) {
-                event.preventDefault();          
-                let modal = new bootstrap.Modal(document.getElementById("editSponsorModal"));
-                modal.show();
+                event.preventDefault();
+                formElement.classList.remove("was-validated");
+                document.getElementById("SponsorId").value = "";
+                document.getElementById("SponsorImage").value = "";
+                document.getElementById("previewImage").src = "";
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
             });
         });
         document.getElementById("SponsorImage").addEventListener("change", function(event) {

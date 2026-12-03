@@ -50,12 +50,11 @@ class ListenController extends Controller
      */
     public function podcastList(): JsonResponse
     {
+        $segments = Content::pluck('title', 'id');
         $grouped = [];
 
         foreach (Episode::all() as $episode) {
-            $segment = Content::find($episode->id_content);
-
-            $grouped[$segment?->title ?? ''][] = [
+            $grouped[$segments[$episode->id_content] ?? ''][] = [
                 'label' => $episode->title,
                 'url' => 'listen/search?query='.$episode->title,
             ];

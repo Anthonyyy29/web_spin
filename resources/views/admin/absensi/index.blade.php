@@ -54,21 +54,19 @@
                         </tr>
                     </thead>
                     <tbody>
-                        @if (!empty($absensi_hari_ini))
-                            @foreach ($absensi_hari_ini as $row)
-                                <tr>
-                                    <td>{{ $row['jam_masuk'] }}</td>
-                                    <td>{{ $row['rfid_uid'] }}</td>
-                                    <td>{{ $row['nama'] }}</td>
-                                    <td>{{ $row['divisi'] }}</td>
-                                    <td>{{ $row['program'] }}</td>
-                                </tr>
-                            @endforeach
-                        @else
+                        @forelse ($absensi_hari_ini as $row)
+                            <tr>
+                                <td>{{ $row['jam_masuk'] }}</td>
+                                <td>{{ $row['rfid_uid'] }}</td>
+                                <td>{{ $row['nama'] }}</td>
+                                <td>{{ $row['divisi'] }}</td>
+                                <td>{{ $row['program'] }}</td>
+                            </tr>
+                        @empty
                             <tr>
                                 <td colspan="5" class="text-center">Belum ada absensi hari ini</td>
                             </tr>
-                        @endif
+                        @endforelse
                     </tbody>
                 </table>
             </div>
@@ -116,7 +114,7 @@
                             <h6 class="m-0 font-weight-bold">Absensi per Divisi (Bulan Ini)</h6>
                         </div>
                         <div class="card-body">
-                            @if (!empty($chartDivisi))
+                            @if ($chartDivisi->isNotEmpty())
                                 <canvas id="chartDivisi" height="250"></canvas>
                             @else
                                 <p class="text-center text-muted">Belum ada data absensi bulan ini</p>
@@ -132,7 +130,7 @@
                             <h6 class="m-0 font-weight-bold">Status Absensi (Bulan Ini)</h6>
                         </div>
                         <div class="card-body">
-                            @if (!empty($chartStatus))
+                            @if ($chartStatus->isNotEmpty())
                                 <canvas id="chartStatus" height="250"></canvas>
                             @else
                                 <p class="text-center text-muted">Belum ada data status bulan ini</p>
@@ -150,7 +148,7 @@
                             <h6 class="m-0 font-weight-bold">Trend Absensi (7 Hari Terakhir)</h6>
                         </div>
                         <div class="card-body">
-                            @if (!empty($chartTrend))
+                            @if ($chartTrend->isNotEmpty())
                                 <canvas id="chartTrend" height="100"></canvas>
                             @else
                                 <p class="text-center text-muted">Belum ada data trend 7 hari terakhir</p>
@@ -335,11 +333,18 @@
                     rfid_uid: uid
                 })
             })
-            .then(response => response.json())
+            .then(async response => {
+                const data = await response.json().catch(() => null);
+                if (!response.ok && !data) {
+                    throw new Error("Terjadi kesalahan saat memproses absensi.");
+                }
+                return data;
+            })
             .then(data => {
                 const alert = document.createElement("div");
-                alert.className = `alert alert-${data.status === 'success' ? 'success' : 'danger'}`;
-                alert.append(data.message);
+                const alertType = data.status === 'success' ? 'success' : (data.status === 'warning' ? 'warning' : 'danger');
+                alert.className = `alert alert-${alertType}`;
+                alert.append(data.message || "Terjadi kesalahan saat memproses absensi.");
 
                 if (data.program) {
                     const program = document.createElement("div");
@@ -361,6 +366,10 @@
             })
             .catch(error => {
                 console.error(error);
+                const alert = document.createElement("div");
+                alert.className = "alert alert-danger";
+                alert.textContent = "Gagal terhubung ke server absensi.";
+                document.getElementById("tapResult").replaceChildren(alert);
             });
     });
 </script>

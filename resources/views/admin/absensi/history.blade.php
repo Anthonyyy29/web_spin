@@ -67,13 +67,27 @@
     return tr;
   }
 
+  function updateExportLink(date = '') {
+    const params = new URLSearchParams({ jenis: jenisAktif });
+    if (date) {
+      params.set('tanggal', date);
+    }
+    document.getElementById('exportLink').href = exportUrl + '?' + params.toString();
+  }
+
   function loadHistory(date = null) {
     const tbody = document.getElementById('historyTableBody');
+    const params = new URLSearchParams({ jenis: jenisAktif });
+    if (date) {
+      params.set('tanggal', date);
+    }
 
-    fetch('/dashboard/absensi/history/all?jenis=' + jenisAktif)
+    updateExportLink(date || '');
+
+    fetch('/dashboard/absensi/history/all?' + params.toString())
       .then(response => response.json())
       .then(result => {
-        const data = date ? result.data.filter(item => item.tanggal === date) : result.data;
+        const data = result.data || [];
 
         if (result.status !== 'success' || data.length === 0) {
           tbody.replaceChildren(messageRow('Tidak ada data'));
@@ -100,7 +114,11 @@
   }
 
   document.getElementById('applyFilter').addEventListener('click', function() {
-    loadHistory(document.getElementById('dateFilter').value);
+    loadHistory(document.getElementById('dateFilter').value || null);
+  });
+
+  document.getElementById('dateFilter').addEventListener('change', function() {
+    updateExportLink(this.value || '');
   });
 
   document.querySelectorAll('[data-jenis]').forEach(button => {
@@ -109,7 +127,6 @@
       document.querySelectorAll('[data-jenis]').forEach(other => {
         other.className = 'btn btn-sm ' + (other === button ? 'btn-dark' : 'btn-outline-dark');
       });
-      document.getElementById('exportLink').href = exportUrl + '?jenis=' + jenisAktif;
       loadHistory(document.getElementById('dateFilter').value || null);
     });
   });
