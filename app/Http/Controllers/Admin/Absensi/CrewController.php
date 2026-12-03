@@ -29,7 +29,7 @@ class CrewController extends Controller
 
     public function simpan(Request $request): RedirectResponse
     {
-        $data = $request->validate(['rfid_uid' => ['required', 'string'], 'crew_id' => ['required', 'exists:crews,id']]);
+        $data = $request->validate(['rfid_uid' => ['required', 'string', 'max:50'], 'crew_id' => ['required', 'exists:crews,id']]);
 
         if (RfidCrew::find(trim($data['rfid_uid']))) {
             return redirect(self::LIST_URL)->with('error', 'RFID sudah terdaftar!');
@@ -42,7 +42,7 @@ class CrewController extends Controller
 
     public function update(Request $request): RedirectResponse
     {
-        $request->validate(['rfid_lama' => ['required'], 'crew_id' => ['required', 'exists:crews,id']]);
+        $request->validate(['rfid_lama' => ['required'], 'rfid_uid' => ['nullable', 'string', 'max:50'], 'crew_id' => ['required', 'exists:crews,id']]);
 
         $lama = (string) $request->input('rfid_lama');
         $baru = trim((string) $request->input('rfid_uid'));

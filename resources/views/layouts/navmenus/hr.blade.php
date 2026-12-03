@@ -6,8 +6,8 @@
         </p>
     </a>
 </li>
-<li class="nav-item {{ $navmenu === 'Crew' ? 'active' : '' }}">
-    <a href="/dashboard/absensi/crew" class="nav-link {{ $navmenu === 'Crew' ? 'active' : '' }}">
+<li class="nav-item {{ in_array($navmenu, ['Crew', 'Crew RFID'], true) ? 'active' : '' }}">
+    <a href="/dashboard/absensi/crew" class="nav-link {{ in_array($navmenu, ['Crew', 'Crew RFID'], true) ? 'active' : '' }}">
         <i class="nav-icon bi bi-people"></i>
         <p>
             Crew

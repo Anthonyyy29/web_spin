@@ -81,6 +81,7 @@
                                 class="form-control text-center mt-2"
                                 placeholder="Menunggu tap..." readonly required>
                         </div>
+                        <div class="text-danger small mt-1 d-none" id="tambah_rfid_error">Tempelkan kartu RFID terlebih dahulu.</div>
                     </div>
 
                     <!-- pilih crew -->
@@ -170,17 +171,30 @@
         document.getElementById("rfid_uid").focus();
     });
 
-    // tangkap input RFID (keyboard emulation)
-    document.addEventListener('keypress', function(e) {
-        let input = document.getElementById("rfid_uid");
-        if (document.activeElement === input) {
+    // tangkap input RFID (keyboard emulation) serta dukung Backspace untuk hapus karakter
+    function bindRfidReaderInput(input, errorEl = null) {
+        input.addEventListener('keypress', function(e) {
             if (e.key === "Enter") {
                 e.preventDefault();
             } else {
                 input.value += e.key;
+                if (errorEl) {
+                    errorEl.classList.add("d-none");
+                }
             }
-        }
-    });
+        });
+
+        input.addEventListener('keydown', function(e) {
+            if (e.key === "Backspace") {
+                e.preventDefault();
+                input.value = input.value.slice(0, -1);
+            }
+        });
+    }
+
+    const tambahRfidInput = document.getElementById("rfid_uid");
+    const tambahRfidError = document.getElementById("tambah_rfid_error");
+    bindRfidReaderInput(tambahRfidInput, tambahRfidError);
 
     // dropdown crew di modal tambah: cari di dalam menu, pilihan disimpan di input tersembunyi
     (function() {
@@ -194,6 +208,8 @@
         let items = dropdown.querySelectorAll(".crew-item");
 
         function reset() {
+            tambahRfidInput.value = "";
+            tambahRfidError.classList.add("d-none");
             pilihan.value = "";
             label.textContent = "-- Pilih Crew --";
             label.classList.add("text-secondary");
@@ -227,9 +243,17 @@
         });
 
         dropdown.closest("form").addEventListener("submit", e => {
+            let gagal = false;
+            if (!tambahRfidInput.value.trim()) {
+                gagal = true;
+                tambahRfidError.classList.remove("d-none");
+            }
             if (!pilihan.value) {
-                e.preventDefault();
+                gagal = true;
                 error.classList.remove("d-none");
+            }
+            if (gagal) {
+                e.preventDefault();
             }
         });
 
@@ -247,23 +271,14 @@
     });
 
     // tap edit
-    document.addEventListener('keypress', function(e) {
-        let input = document.getElementById("edit_rfid_baru");
-        if (document.activeElement === input) {
-            if (e.key === "Enter") {
-                e.preventDefault();
-            } else {
-                input.value += e.key;
-            }
-        }
-    });
+    bindRfidReaderInput(document.getElementById("edit_rfid_baru"));
 
     // delete
     document.querySelectorAll(".btn-delete").forEach(btn => {
         btn.addEventListener("click", function() {
             let rfid = this.dataset.rfid;
             if (confirm("Hapus RFID ini?")) {
-                window.location = "/dashboard/absensi/crew/delete/" + rfid;
+                window.location = "/dashboard/absensi/crew/delete/" + encodeURIComponent(rfid);
             }
         });
     });
