@@ -108,13 +108,25 @@ class PodcastController extends ImageCrudController
         }
 
         $data = $validator->validated();
-        $data['audio'] = 'https://open.spotify.com/embed/episode/'.Episode::extractSpotifyEpisodeId($data['audio']);
+        $spotifyEpisodeId = Episode::extractSpotifyEpisodeId((string) $data['audio']);
+
+        if ($spotifyEpisodeId === null || $spotifyEpisodeId === '') {
+            $message = 'Tautan episode Spotify tidak valid.';
+
+            return $isApi
+                ? response()->json(['status' => false, 'message' => $message], 422)
+                : back()->with('error', $message);
+        }
+
+        $data['audio'] = 'https://open.spotify.com/embed/episode/'.$spotifyEpisodeId;
 
         $id = $request->input('id');
         $episode = $id ? Episode::find($id) : new Episode;
 
         if ($episode === null) {
-            return back()->with('error', 'Data tidak ditemukan.');
+            return $isApi
+                ? response()->json(['status' => false, 'message' => 'Data tidak ditemukan.'], 404)
+                : back()->with('error', 'Data tidak ditemukan.');
         }
 
         $episode->fill($data)->save();

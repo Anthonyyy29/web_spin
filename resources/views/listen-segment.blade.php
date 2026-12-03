@@ -1,66 +1,55 @@
-<!DOCTYPE html>
-<html lang="en">
+<x-layouts.public :title="$content['title'].' - STRFM Esa Unggul'">
+    @push('styles')
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/episodes.css')">
+        <link rel="stylesheet" href="@versionedAsset('assets/css/pages/segment.css')">
+    @endpush
 
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>STRFM Esa Unggul</title>
-  <link rel="icon" type="image/png" href="assets/img/logo-strfm.jpg">
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
-  <link rel='stylesheet' href='https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.css'>
-  <link rel='stylesheet' href='https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css'>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/css/index.css">
-</head>
+    <x-public.page-header
+        title="Listen"
+        :crumbs="[['Home', route('home')], ['Listen', route('listen')], [$content['title'], null]]"
+    />
 
-<body>
-  @include('layouts.navbar')
-  <!-- Breadcrumb Start -->
-  <div class="breadcrumb-wrap">
-    <div class="container-fluid">
-      <ul class="breadcrumb">
-        <li class="breadcrumb-item"><a href="/home">Home</a></li>
-        <li class="breadcrumb-item"><a href="/listen">Listen</a></li>
-        <li class="breadcrumb-item active">{{ $content['title'] }}</li>
-      </ul>
-    </div>
-  </div>
-  <!-- Breadcrumb End -->
+    <section class="band band--sky segment-hero" aria-labelledby="segment-title">
+        <div class="episodes-wrap segment-hero__grid">
+            <figure class="segment-polaroid">
+                <span class="segment-polaroid__tape" aria-hidden="true"></span>
+                <span class="segment-polaroid__photo">
+                    <img src="/assets/uploads/{{ $content['image'] }}" alt="{{ $content['title'] }}">
+                </span>
+                <figcaption class="segment-polaroid__caption">{{ $content['title'] }}</figcaption>
+            </figure>
 
-  <!-- Main Content -->
-  <section class="podcast-section">
-    <!-- Cover Segment -->
-    <div class="segment-cover">
-      <img src="/assets/uploads/{{ $content['image'] }}" alt="Podcast Cover">
-      <div class="segment-info">
-        <h2>🎙️ {{ $content['title'] }}</h2>
-        <p>Discover deep conversations and insightful stories in our latest podcast series.</p>
-      </div>
-    </div>
-
-    <!-- Episode List -->
-    <div class="podcast-container">
-      @foreach ($episodes as $episode)
-        <div class="podcast-card">
-          <div class="podcast-content">
-            <iframe src="{{ $episode['audio'] }}" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-            <h3>Deskripsi</h3>
-            <p>{{ $episode['description'] }}</p>
-            <button class="read-more">Lihat Selengkapnya</button>
-          </div>
+            <div class="segment-hero__info">
+                <x-public.sticker tag="h2" size="lg" id="segment-title">{{ $content['title'] }}</x-public.sticker>
+                <span class="segment-hero__count">{{ $episodes->count() }} Episode</span>
+                @if (filled($content['description']))
+                    <p class="segment-hero__desc">{{ $content['description'] }}</p>
+                @endif
+            </div>
         </div>
-      @endforeach
-    </div>
-  </section>
+    </section>
 
-  @include('layouts.footer')
+    <section class="band band--yellow segment-episodes" aria-labelledby="segment-episodes-title">
+        <div class="episodes-wrap">
+            <x-public.sticker tag="h2" size="md" class="episodes-title" id="segment-episodes-title">Episode</x-public.sticker>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src='https://code.jquery.com/jquery-1.12.0.min.js'></script>
-  <script src='https://cdnjs.cloudflare.com/ajax/libs/owl-carousel/1.3.3/owl.carousel.min.js'></script>
-  <script src="/assets/js/searchpodcast.js"></script>
-  <script src="/assets/js/index.js"></script>
-</body>
+            @if ($episodes->isEmpty())
+                <div class="episodes-empty">
+                    <span class="episodes-empty__disc" aria-hidden="true"></span>
+                    <p class="episodes-empty__title">Belum ada episode di segmen ini.</p>
+                    <p class="episodes-empty__text">Episode baru akan tampil di sini setelah diunggah.</p>
+                </div>
+            @else
+                <div class="podcast-container">
+                    @foreach ($episodes as $episode)
+                        <x-public.episode-card :episode="$episode" />
+                    @endforeach
+                </div>
+            @endif
+        </div>
+    </section>
 
-</html>
+    @push('scripts')
+        <script src="@versionedAsset('assets/js/episode-readmore.js')"></script>
+    @endpush
+</x-layouts.public>

@@ -82,7 +82,7 @@
     <!--begin::Row-->
     <div class="row g-4">
         <div class="col-12 text-end mb-3">
-            <button onclick="changeTitle('Create Crew',true)" class="btn btn-success edit-Crew">Create new Crew</button>
+            <button type="button" id="createCrewBtn" onclick="changeTitle('Create Crew', true)" class="btn btn-success">Create new Crew</button>
         </div>
         <div class="col-12">
             <div class="callout callout-info">
@@ -91,7 +91,7 @@
         </div>
         <div class="row justify-content-start mt-4">
             <div class="col-4">
-                <select class="form-select" onchange="location = 'crew/filter/' + this.value;">
+                <select class="form-select" onchange="location = '/dashboard/crew/filter/' + encodeURIComponent(this.value);">
                     <option value="All" {{ ($activefilter === 'All') ? 'selected' : '' }}>All</option>
                     @foreach ($roleList as $role)
                         <option value="{{ $role }}" {{ ($activefilter === $role) ? 'selected' : '' }}>
@@ -142,23 +142,44 @@
     document.addEventListener("DOMContentLoaded", function() {
 
 
+        const modalElement = document.getElementById("editCrewModal");
+        const formElement = document.getElementById("editCrewForm");
+
+        document.getElementById("createCrewBtn")?.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            formElement.classList.remove("was-validated");
+            document.getElementById("CrewId").value = "";
+            document.getElementById("CrewName").value = "";
+            document.getElementById("CrewRole").selectedIndex = 0;
+            document.getElementById("CrewExtraRole").value = "";
+            document.getElementById("CrewAbout").value = "";
+            document.getElementById("CrewInstagramLink").value = "";
+            document.getElementById("CrewLinkedinLink").value = "";
+            document.getElementById("CrewImage").value = "";
+            document.getElementById("previewImage").src = "";
+
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        });
+
         document.querySelectorAll(".edit-Crew").forEach(button => {
             button.addEventListener("click", function(event) {
                 event.preventDefault();
 
-                document.getElementById("CrewId").value = this.getAttribute("data-id");
-                document.getElementById("CrewName").value = this.getAttribute("data-name");
-                document.getElementById("CrewRole").value = this.getAttribute("data-role");
+                formElement.classList.remove("was-validated");
+                document.getElementById("CrewId").value = this.getAttribute("data-id") || "";
+                document.getElementById("CrewName").value = this.getAttribute("data-name") || "";
+                document.getElementById("CrewRole").value = this.getAttribute("data-role") || "";
                 document.getElementById("CrewExtraRole").value = this.getAttribute("data-extrarole") || "";
-                document.getElementById("CrewAbout").value = this.getAttribute("data-about");
-                document.getElementById("CrewInstagramLink").value = this.getAttribute("data-instagramlink");
-                document.getElementById("CrewLinkedinLink").value = this.getAttribute("data-linkedinlink");
+                document.getElementById("CrewAbout").value = this.getAttribute("data-about") || "";
+                document.getElementById("CrewInstagramLink").value = this.getAttribute("data-instagramlink") || "";
+                document.getElementById("CrewLinkedinLink").value = this.getAttribute("data-linkedinlink") || "";
+                document.getElementById("CrewImage").value = "";
 
-                let imageSrc = "/assets/uploads/" + this.getAttribute("data-image");
-                document.getElementById("previewImage").src = imageSrc;
+                const imageName = this.getAttribute("data-image");
+                document.getElementById("previewImage").src = imageName ? "/assets/uploads/" + imageName : "";
 
-                let modal = new bootstrap.Modal(document.getElementById("editCrewModal"));
-                modal.show();
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
             });
         });
 

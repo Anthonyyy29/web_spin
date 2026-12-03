@@ -1,0 +1,67 @@
+/* Segmen: hero polaroid + info (Figma 31:5007 desktop, 31:5359 HP) */
+.segment-hero { padding: 72px 0; }
+.segment-hero__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 566px) minmax(0, 1fr);
+    gap: 32px 64px;
+    align-items: center;
+}
+.segment-polaroid {
+    position: relative;
+    margin: 0;
+    padding: 20px 20px 28px;
+    background: var(--cream);
+    border: 3px solid var(--ink);
+    box-shadow: 6px 6px 0 var(--ink);
+}
+.segment-polaroid__tape {
+    position: absolute;
+    top: -28px;
+    left: 50%;
+    margin-left: -60px;
+    width: 120px;
+    height: 28px;
+    background: var(--yellow);
+    border: 3px solid var(--ink);
+}
+.segment-polaroid__photo {
+    display: block;
+    aspect-ratio: 520 / 400;
+    border: 3px solid var(--ink);
+    background: linear-gradient(180deg, var(--sky), var(--lav) 55%, var(--pink));
+    overflow: hidden;
+}
+.segment-polaroid__photo img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.segment-polaroid__caption {
+    padding: 12px 0 0;
+    font-family: var(--font-script);
+    font-size: 2.125rem;
+    line-height: 1.5;
+    color: var(--maroon);
+    overflow-wrap: anywhere;
+}
+.segment-hero__info { display: flex; flex-direction: column; align-items: flex-start; gap: 1.25rem; min-width: 0; }
+.segment-hero__info .sticker { font-size: clamp(2.25rem, 5.4vw, 5rem); max-width: 100%; overflow-wrap: anywhere; }
+.segment-hero__count {
+    padding: .45rem 1.1rem;
+    font-size: .6875rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--ink);
+    background: var(--sky);
+    border: 3px solid var(--ink);
+    border-radius: 999px;
+    box-shadow: 0 3px 0 var(--ink);
+}
+.segment-hero__desc { margin: 0; font-size: .875rem; line-height: 1.6; color: var(--ink); overflow-wrap: anywhere; }
+
+@media (max-width: 767.98px) {
+    .segment-hero { padding: 40px 0; }
+    .segment-hero__grid { grid-template-columns: minmax(0, 1fr); }
+    .segment-polaroid { margin-top: 28px; }
+}
+@media (max-width: 575.98px) {
+    .segment-polaroid { box-shadow: 5px 5px 0 var(--ink); }
+    .segment-polaroid__caption { font-size: 1.375rem; }
+}
