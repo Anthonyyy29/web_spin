@@ -174,11 +174,19 @@ body {
 
 .login-submit:hover {
     transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--spin-ink);
 }
 
 .login-submit:active {
     transform: translateY(3px);
     box-shadow: 0 2px 0 var(--spin-ink);
+}
+
+.login-submit:focus-visible,
+.login-return a:focus-visible,
+.login-toast__close:focus-visible {
+    outline: 3px solid var(--spin-ink);
+    outline-offset: 3px;
 }
 
 .login-return {

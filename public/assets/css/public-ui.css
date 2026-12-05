@@ -6,6 +6,7 @@
 :root {
     /* Palet Warna Fondasi */
     --spin-maroon: #9A134B;
+    --spin-maroon-dark: #6E0A34;
     --spin-yellow: #FEEA71;
     --spin-sky: #97D7FF;
     --spin-green: #A7E268;
@@ -155,7 +156,7 @@ button {
 }
 
 .spin-sticker--xl {
-    font-size: clamp(2.75rem, 6.8vw, 6.5rem); /* 104px Desktop */
+    font-size: clamp(2.125rem, 6.8vw, 6.5rem); /* 104px Desktop */
     -webkit-text-stroke-width: 7px;
 }
 .spin-sticker--xl::before {
@@ -207,11 +208,17 @@ button {
 
 .spin-pill:hover {
     transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--spin-ink);
 }
 
 .spin-pill:active {
     transform: translateY(3px);
     box-shadow: 0 2px 0 var(--spin-ink);
+}
+
+.spin-pill:focus-visible {
+    outline: 3px solid var(--spin-ink);
+    outline-offset: 3px;
 }
 
 .spin-pill--m {
@@ -361,6 +368,11 @@ button {
     transform: translateY(-2px);
 }
 
+.spin-navbar__brand:focus-visible {
+    outline: 3px solid var(--spin-yellow);
+    outline-offset: 3px;
+}
+
 .spin-navbar__brand img {
     width: 100%;
     height: 100%;
@@ -382,14 +394,17 @@ button {
 }
 
 .spin-navbar__link {
+    display: inline-flex;
+    align-items: center;
     padding: 0.5625rem 1.375rem; /* 9px 22px */
+    border: 3px solid transparent;
     border-radius: 9999px;
     font-size: 0.875rem; /* 14px */
     font-weight: 700;
     letter-spacing: 0.16em; /* 2.24px */
     text-transform: uppercase;
     color: var(--spin-cream);
-    transition: background-color 0.15s ease, color 0.15s ease;
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 
 .spin-navbar__link:hover {
@@ -397,10 +412,15 @@ button {
     color: var(--spin-yellow);
 }
 
+.spin-navbar__link:focus-visible {
+    outline: 3px solid var(--spin-yellow);
+    outline-offset: 3px;
+}
+
 .spin-navbar__link.is-active {
     background-color: var(--spin-yellow);
     color: var(--spin-maroon);
-    border: 3px solid var(--spin-ink);
+    border-color: var(--spin-ink);
     box-shadow: var(--shadow-05);
 }
 
@@ -427,11 +447,22 @@ button {
     color: var(--spin-ink);
     box-shadow: var(--shadow-03);
     padding: 0;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+}
+
+.spin-icon-btn:hover {
+    transform: translateY(-1px);
+    background-color: var(--spin-yellow);
 }
 
 .spin-icon-btn:active {
     transform: translateY(2px);
     box-shadow: none;
+}
+
+.spin-icon-btn:focus-visible {
+    outline: 3px solid var(--spin-yellow);
+    outline-offset: 3px;
 }
 
 .spin-navbar__drawer {
@@ -709,6 +740,12 @@ button {
 .spin-footer__list a:hover {
     color: var(--spin-yellow);
     text-decoration: underline;
+}
+
+.spin-footer a:focus-visible {
+    outline: 3px solid var(--spin-yellow);
+    outline-offset: 3px;
+    border-radius: 0.25rem;
 }
 
 .spin-footer__social-link {
@@ -1083,16 +1120,22 @@ button {
     background-color: var(--spin-yellow);
     color: var(--spin-ink);
     box-shadow: var(--shadow-05);
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .spin-carousel__arrow:hover {
     transform: translateY(-2px);
+    box-shadow: 0 7px 0 var(--spin-ink);
 }
 
 .spin-carousel__arrow:active {
     transform: translateY(2px);
     box-shadow: none;
+}
+
+.spin-carousel__arrow:focus-visible {
+    outline: 3px solid var(--spin-ink);
+    outline-offset: 3px;
 }
 
 @media (min-width: 640px) {
@@ -1115,6 +1158,15 @@ button {
     border: 2px solid var(--spin-ink);
     background-color: var(--spin-cream);
     transition: width 0.2s ease, background-color 0.2s ease;
+}
+
+.spin-carousel__dot:hover {
+    background-color: var(--spin-yellow);
+}
+
+.spin-carousel__dot:focus-visible {
+    outline: 3px solid var(--spin-ink);
+    outline-offset: 3px;
 }
 
 .spin-carousel__dot.is-active {
@@ -1537,23 +1589,24 @@ textarea.spin-field__control {
 }
 
 .spin-hero__copy {
+    min-width: 0;
     text-align: left;
 }
 
 .spin-hero__tagline {
-    margin: 0.875rem 0 0;
+    margin: 0.75rem 0 0;
     font-family: var(--font-display);
     font-size: clamp(1.375rem, 2.5vw, 2.125rem); /* 34px */
-    font-style: italic;
-    color: var(--spin-maroon);
-    -webkit-text-stroke: 1.5px var(--spin-cream);
-    paint-order: stroke fill;
-    text-shadow: 2px 3px 0 var(--spin-ink);
+    font-style: normal;
+    line-height: 1.25;
+    letter-spacing: 0.015em;
+    color: var(--spin-maroon-dark);
+    text-shadow: 0 2px 0 rgba(255, 248, 214, 0.75);
 }
 
 .spin-hero__desc {
-    margin: 1rem 0 0;
-    max-width: 28rem;
+    margin: 0.875rem 0 0;
+    max-width: 30rem;
     font-size: 1rem; /* 16px */
     font-weight: 500;
     line-height: 1.65;
@@ -1571,6 +1624,7 @@ textarea.spin-field__control {
 /* Vinyl + Polaroids Visual */
 .spin-hero__visual {
     position: relative;
+    min-width: 0;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -1668,7 +1722,13 @@ textarea.spin-field__control {
     object-fit: contain;
     background: #FFFFFF;
     border-radius: 9999px;
-    padding: 0.25rem;
+    padding: 0.375rem;
+}
+
+@media (min-width: 640px) {
+    .spin-vinyl-label img {
+        padding: 0.5rem;
+    }
 }
 
 @keyframes spin-vinyl-rotate {
@@ -1767,11 +1827,22 @@ textarea.spin-field__control {
     font-size: 0.875rem;
     font-weight: 800;
     box-shadow: var(--shadow-44);
-    transition: transform 0.15s ease;
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
 }
 
 .spin-radio-float__btn:hover {
     transform: translateY(-2px);
+    box-shadow: 6px 6px 0 var(--spin-ink);
+}
+
+.spin-radio-float__btn:active {
+    transform: translateY(2px);
+    box-shadow: 2px 2px 0 var(--spin-ink);
+}
+
+.spin-radio-float__btn:focus-visible {
+    outline: 3px solid var(--spin-ink);
+    outline-offset: 3px;
 }
 
 .spin-radio-float__circle {
@@ -2544,4 +2615,46 @@ textarea.spin-field__control {
     height: 0.5rem;
     border-radius: 9999px;
     background-color: var(--spin-maroon);
+}
+
+/* Shared Interactive Focus & Reduced Motion Polish */
+.spin-program-card:focus-visible,
+.spin-crew-card__social-btn:focus-visible,
+.spin-cat-pill:focus-visible,
+.spin-view-more-btn:focus-visible,
+.spin-read-more-pill:focus-visible,
+.spin-news-tile:focus-visible,
+.spin-news-row-card:focus-visible,
+.spin-news-card__thumb:focus-visible,
+.spin-breadcrumb__link:focus-visible,
+.spin-toast__close:focus-visible {
+    outline: 3px solid var(--spin-ink);
+    outline-offset: 3px;
+}
+
+.spin-cat-pill:active,
+.spin-view-more-btn:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 var(--spin-ink);
+}
+
+.spin-read-more-pill {
+    transition: background-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
+}
+
+.spin-read-more-pill:hover {
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .spin-vinyl-disc,
+    .spin-film-strip__track,
+    .spin-sponsors-track,
+    .spin-radio-wave span {
+        animation: none !important;
+    }
 }
