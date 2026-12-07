@@ -20,7 +20,7 @@
         <div class="spin-container spin-hero__inner">
             <div class="spin-hero__grid">
                 <div class="spin-hero__copy">
-                    <x-public.sticker text="SPIN THE RADIO FM" tone="yellow" size="xl" tag="h1" />
+                    <x-public.sticker text="SPIN THE RADIO FM" tone="sky" size="xl" tag="h1" />
 
                     <p class="spin-hero__tagline">Voice, Inspire, Action!</p>
 

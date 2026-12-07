@@ -187,6 +187,21 @@ button {
     -webkit-text-stroke-width: 10px;
 }
 
+/* Sticker biru: garis oranye lebih tebal (setara 12px di ukuran xl) */
+.spin-sticker--sky.spin-sticker--xl {
+    -webkit-text-stroke-width: 12px;
+}
+.spin-sticker--sky.spin-sticker--xl::before {
+    -webkit-text-stroke-width: 24px;
+}
+
+.spin-sticker--sky.spin-sticker--l {
+    -webkit-text-stroke-width: 7px;
+}
+.spin-sticker--sky.spin-sticker--l::before {
+    -webkit-text-stroke-width: 17px;
+}
+
 /* ==========================================================================
    Komponen/Pil (Papan 1)
    ========================================================================== */
