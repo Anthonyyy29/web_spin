@@ -9,6 +9,7 @@
     $toneClass = match ($tone) {
         'maroon' => 'spin-pill--maroon',
         'pink' => 'spin-pill--pink',
+        'orange' => 'spin-pill--orange',
         'sky' => 'spin-pill--sky',
         default => 'spin-pill--yellow',
     };

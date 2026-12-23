@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Crew;
+use App\Models\RfidCrew;
 use Illuminate\Database\Seeder;
 
 class CrewSeeder extends Seeder
@@ -11,7 +12,7 @@ class CrewSeeder extends Seeder
      * Isi anggota Gen 7: nama, jabatan, dan nama berkas foto di
      * public/assets/uploads/crew. Kadiv disimpan dengan jabatan divisinya dan
      * ditulis paling awal di divisi itu. Yang menjabat ganda memakai jabatan utamanya;
-     * jabatan tambahannya (opsional) ditulis sebagai elemen keempat baris.
+     * jabatan tambahannya (opsional) ditulis sebagai elemen keempat baris. UID RFID tiap anggota ada di peta nama => UID.
      */
     public function run(): void
     {
@@ -97,12 +98,96 @@ class CrewSeeder extends Seeder
             ['Rayya Mahira', 'Web Development', 'rayya-mahira.webp'],
         ];
 
+        $rfid = [
+            'Nurul Afifah Azzahra' => '1859664257',
+            'Fitria Attira' => '1858953601',
+            'Vitroh Maviroh' => '1848960641',
+            'Syavirni Dwi Amalia' => '1855850881',
+            'Shafa Dhiya Raihanah' => '1547938752',
+            'Noval Rasyah Kurnia Putra' => '1858683777',
+            'Allea De Chaelyn Tomo Lawa' => '1854902913',
+            'Ivanda Leona Putri Vabita' => '1853248641',
+            'Ashfaa Atsqya Fernando' => '1547844592',
+            'Belva Vanya Aulia' => '1543806688',
+            'Kahlil Al Fathir' => '1855632257',
+            'Kimberly Valencia' => '1850693761',
+            'Lalia Alina' => '1547677424',
+            'Nail Khairi Nur Hadi' => '1850401921',
+            'Nisrina Ihda Jamaliah' => '1556108272',
+            'Priscilla Christiana Nahadin' => '1861314689',
+            'Rael Nathania Wibowo' => '1852121745',
+            'Saskia Oktaviani' => '1848088193',
+            'Sheriel Zelda Fitriani Cholid' => '1850596481',
+            'Shezza Nadyra Hergianto' => '1846460289',
+            'Shiren Rizkia Fahira' => '1855308929',
+            'Yariza Nafisha Hamzah' => '1552021904',
+            'Salwa Syafira' => '1560009504',
+            'Ahmad Faris Firta Budiman' => '1549028336',
+            'Audrey Geovanni Rionald Sinaga' => '1550378416',
+            'Bimo Septiansyah' => '1550679792',
+            'Dhini Aulya' => '1545519088',
+            'Fatyanheiza Putri Cahyadi' => '1551170272',
+            'Meirina Kartika Rahmah' => '1546088720',
+            'Raka Desnoel Sr' => '1554284464',
+            'Yohanes Dimas Restu Putra' => '1554742256',
+            'Zahra Dinda Rahma Dani' => '1549169744',
+            'Satriani' => '1547286496',
+            'Anggraini Dwina Putri' => '1554243584',
+            'Azza Nabila Assaida' => '1546903264',
+            'Dewi Novita Sari' => '1851550593',
+            'Feby Kumala' => '1860844929',
+            'Keisha Ann Aida Rahman' => '1554019056',
+            'Yoga Nanda Saputra' => '1546150640',
+            'Nayla Agis Maulida' => '1860706705',
+            'Putri Nabila' => '1546883824',
+            'Azzahra Putri Anastasya' => '1556392960',
+            'Calysta Jauza Faris' => '1560126688',
+            'Divta Dewani Sunandar' => '1545833552',
+            'Shabrina Hilmi Amanu' => '1548050672',
+            'Najla Safira Balqis' => '1854064497',
+            'Fahri Sohail Risay' => '1544657632',
+            'Suci Mulia Fitri' => '1557224688',
+            'Salwa Azzahra Zein' => '1551815696',
+            'Zafira Jua Santika' => '1548252144',
+            'Miftah Faradilah' => '1853231761',
+            'Syalloma Zidna Azzahra' => '1856758129',
+            'Farah Syifa Annisa Ramadhani' => '1554560480',
+            'Ghistyanata Utomo' => '1851393425',
+            'Khaira Meizahra' => '1545035696',
+            'Nur Annissa' => '1859464065',
+            'Salsabila Putri Azhari' => '1846231425',
+            'Sayla Ahmad Sumantri Ownie' => '1855265425',
+            'Lidya Damayanti' => '1560266224',
+            'Abdul Zani' => '1548168432',
+            'Andhika Efran Nurdiansah' => '1557095920',
+            'Farhan Athallah Shalfianas' => '1559410160',
+            'Inas Nahiza' => '1556479408',
+            'Keyro Haqqu Hemiyari' => '1548662000',
+            'Shofie Queen Hillul Latifah' => '1553529056',
+            'Chelsea Alya Mukhbita W.' => '1850530945',
+            'Aldelvine Zahyan Annurin' => '1842669921',
+            'Anisya Nurfaidah' => '1855839617',
+            'Calvien Agustian Tacazily' => '1850445953',
+            'Devie Damayanti' => '1556212720',
+            'Fathin Nayla Putri' => '1848542593',
+            'Luthfia Malika' => '1852382353',
+            'Shevia Dwi Lestari' => '1858528113',
+            'Zahra Aulia Nafizza' => '1858191729',
+            'Zhafira Ramadhani' => '1550372832',
+            'Adi Ezra Anthoni' => '1551606240',
+            'Bimo Rajendra Fassah' => '1554872816',
+            'Rafdi Muliawan' => '1547928544',
+            'Rayya Mahira' => '1553714400',
+        ];
+
         foreach ($anggota as $baris) {
-            Crew::updateOrCreate(['name' => $baris[0]], [
+            $crew = Crew::updateOrCreate(['name' => $baris[0]], [
                 'role' => $baris[1],
                 'extra_role' => $baris[3] ?? null,
                 'image' => 'crew/'.$baris[2],
             ]);
+
+            RfidCrew::updateOrCreate(['rfid_uid' => $rfid[$baris[0]]], ['crew_id' => $crew->id]);
         }
     }
 }
