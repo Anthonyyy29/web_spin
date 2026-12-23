@@ -1,6 +1,7 @@
 @props([
     'crew',
     'index' => 0,
+    'interactive' => false,
 ])
 
 @php
@@ -8,9 +9,24 @@
     $roleTone = $roleTones[$index % count($roleTones)];
     $instagram = $crew['instagram_link'] ?? null;
     $linkedin = $crew['linkedin_link'] ?? null;
+    $imageUrl = '/assets/uploads/'.$crew['image'];
 @endphp
 
-<article {{ $attributes->merge(['class' => 'spin-crew-card']) }}>
+<article {{ $attributes->merge(['class' => 'spin-crew-card'.($interactive ? ' is-clickable' : '')]) }}
+    @if ($interactive)
+        role="button"
+        tabindex="0"
+        aria-haspopup="dialog"
+        aria-label="Lihat profil lengkap {{ $crew['name'] }}"
+        data-crew-card
+        data-crew-name="{{ $crew['name'] }}"
+        data-crew-role="{{ $crew['role'] }}"
+        data-crew-extra-role="{{ $crew['extra_role'] ?? '' }}"
+        data-crew-about="{{ $crew['about'] ?? '' }}"
+        data-crew-image="{{ $imageUrl }}"
+        data-crew-instagram="{{ $instagram ?? '' }}"
+        data-crew-linkedin="{{ $linkedin ?? '' }}"
+    @endif>
     <div class="spin-crew-card__media">
         <img
             src="/assets/uploads/{{ $crew['image'] }}"
@@ -27,9 +43,6 @@
     <div class="spin-crew-card__footer">
         <div class="spin-crew-card__info">
             <h3 class="spin-crew-card__name">{{ $crew['name'] }}</h3>
-            @if (! empty($crew['about']))
-                <p class="spin-crew-card__about">{{ $crew['about'] }}</p>
-            @endif
         </div>
 
         <div class="spin-crew-card__socials">

@@ -76,7 +76,7 @@
 
                             @foreach ($articles as $article)
                                 <a href="/news/details/{{ $article['id'] }}" class="spin-news-row-card">
-                                    <div class="spin-news-row-card__thumb">
+                                    <div class="spin-news-row-card__thumb spin-news-row-card__thumb--{{ ($loop->parent->index + $loop->index) % 5 }}">
                                         <img src="/assets/uploads/{{ $article['image'] }}" alt="{{ $article['title'] }}" loading="lazy" />
                                     </div>
                                     <div class="spin-news-row-card__text">

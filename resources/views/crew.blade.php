@@ -8,106 +8,70 @@
             @if ($crew->isNotEmpty())
                 <div class="spin-grid-crew">
                     @foreach ($crew as $anggota)
-                        <x-public.crew-card :crew="$anggota" :index="$loop->index" />
+                        <x-public.crew-card :crew="$anggota" :index="$loop->index" :interactive="true" />
                     @endforeach
                 </div>
             @else
                 <div class="spin-empty-card">Belum ada crew.</div>
             @endif
         </div>
-        <div class="card_Container">
-            <!-- Team Member Cards -->
-            @foreach ($crew as $anggota)
-            <div class="card">
-                <div class="imbBx">
-                    <img src="/assets/uploads/{{ $anggota['image'] }}" alt="" >
+    </section>
+
+    {{-- Modal Profil Lengkap Anggota Crew --}}
+    <div id="crewProfileModal" data-crew-modal class="spin-crew-modal-backdrop is-hidden" role="dialog" aria-modal="true" aria-labelledby="crewModalName">
+        <div class="spin-crew-modal" data-crew-modal-dialog>
+            <button type="button" data-crew-modal-close aria-label="Tutup profil" class="spin-crew-modal__close">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+            </button>
+
+            <div class="spin-crew-modal__grid">
+                {{-- Kiri: Foto Anggota --}}
+                <div class="spin-crew-modal__media">
+                    <img id="crewModalImage" src="" alt="" />
                 </div>
-                <div class="content">
-                    <div class="contentBx">
-                        <h3>{{ $anggota['name'] }}</h3>
+
+                {{-- Kanan: Nama, Keterangan & Media Sosial --}}
+                <div class="spin-crew-modal__body">
+                    <div class="spin-crew-modal__badges">
+                        <span id="crewModalRole" class="spin-crew-modal__role-badge"></span>
+                        <span id="crewModalExtraRole" class="spin-crew-modal__extra-badge is-hidden"></span>
                     </div>
-                    <ul class="sci">
-                        <li>
-                            <a href="{{ $anggota['instagram_link'] }}">
-                                <i class="fa-brands fa-instagram"></i>
+
+                    <h2 id="crewModalName" class="spin-crew-modal__name"></h2>
+
+                    <p id="crewModalAbout" class="spin-crew-modal__about is-hidden"></p>
+
+                    <div class="spin-crew-modal__socials">
+                        {{-- Kiri: Instagram --}}
+                        <div class="spin-crew-modal__social-col">
+                            <span class="spin-crew-modal__social-label">Instagram</span>
+                            <a id="crewModalInstagram" href="#" target="_blank" rel="noopener noreferrer" aria-label="Buka Instagram" class="spin-crew-modal__social-btn spin-crew-modal__social-btn--ig">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                                </svg>
                             </a>
-                        </li>
-                        <li>
-                            <a href="{{ $anggota['linkedin_link'] }}">
-                                <i class="fa-brands fa-linkedin-in"></i>
+                            <span id="crewModalInstagramEmpty" class="spin-crew-modal__social-empty is-hidden">Belum tersedia</span>
+                        </div>
+
+                        {{-- Kanan: LinkedIn --}}
+                        <div class="spin-crew-modal__social-col">
+                            <span class="spin-crew-modal__social-label">LinkedIn</span>
+                            <a id="crewModalLinkedin" href="#" target="_blank" rel="noopener noreferrer" aria-label="Buka LinkedIn" class="spin-crew-modal__social-btn spin-crew-modal__social-btn--li">
+                                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect width="4" height="12" x="2" y="9" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
                             </a>
-                        </li>
-                    </ul>
+                            <span id="crewModalLinkedinEmpty" class="spin-crew-modal__social-empty is-hidden">Belum tersedia</span>
+                        </div>
+                    </div>
                 </div>
             </div>
-            @endforeach
         </div>
     </div>
-
-    <!-- Footer -->
-    <footer class="bg-dark text-white text-center py-10">
-        <div class="container">
-            <div class="row">
-                <!-- Logo & Deskripsi -->
-                <div class="col-md-3 mt-3">
-                    <img src="/assets/img/logo-strfm.jpg" alt="STRFM Logo" width="80" class="mb-2" />
-                    <p class="small">
-                        🎧 <strong>STRFM - Suara Mahasiswa, Suara Perubahan</strong><br />
-                        Dengarkan, berpartisipasi, dan jadilah bagian dari gelombang inspirasi.
-                    </p>
-                </div>
-
-                <!-- Produk -->
-                <div class="col-md-3 mt-3">
-                    <h5>Product</h5>
-                    <ul class="list-unstyled">
-                        <li><a href="#" class="text-white text-decoration-none d-block link-opacity-75-hover mb-2">Listen</a></li>
-                        <li><a href="#" class="text-white text-decoration-none d-block link-opacity-75-hover mb-2">News</a></li>
-                        <li><a href="#" class="text-white text-decoration-none d-block link-opacity-75-hover mb-2">About Us</a></li>
-                    </ul>
-                </div>
-
-                <!-- Social Media -->
-                <div class="col-md-3 text-center mt-3">
-                    <h5>Social Media</h5>
-                    <ul class="list-unstyled">
-                        <li class="d-flex justify-content-center align-items-center gap-2 mb-2">
-                            <img src="assets/img/spotify.png" alt="Spotify" width="30" height="30">
-                            <a href="#" class="text-white text-decoration-none link-opacity-75-hover">Spin The Radio FM</a>
-                        </li>
-                        <li class="d-flex justify-content-center align-items-center gap-2 mb-2">
-                            <img src="assets/img/ig.png" alt="Instagram" width="30" height="30">
-                            <a href="#" class="text-white text-decoration-none link-opacity-75-hover">@spintheradiofm</a>
-                        </li>
-                        <li class="d-flex justify-content-center align-items-center gap-2 mb-2">
-                            <img src="assets/img/tiktok.png" alt="TikTok" width="30" height="30">
-                            <a href="#" class="text-white text-decoration-none link-opacity-75-hover">@spintheradiofm</a>
-                        </li>
-                        <li class="d-flex justify-content-center align-items-center gap-2">
-                            <img src="assets/img/yt.png" alt="YouTube" width="30" height="30">
-                            <a href="#" class="text-white text-decoration-none link-opacity-75-hover">@spintheradiofm</a>
-                        </li>
-                    </ul>
-                </div>
-
-                <!-- Kontak -->
-                <div class="col-md-3 mt-3">
-                    <h5>Contact</h5>
-                    <p class="mb-1"><i class="fa-solid fa-phone me-2"></i> <strong>08128239233</strong></p>
-                    <p class="mb-1"><i class="fa-solid fa-envelope me-2"></i> <strong>strfm@gmail.com</strong></p>
-                    <p><i class="fa-solid fa-location-dot me-2"></i> Universitas Esa Unggul Kampus Bekasi</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- Copyright Section -->
-        <div class="footerCopy bg-primary text-white py-2 mt-2">
-            <p class="mb-0 fs-6">Copyright © 2025 Spin The Radio FM Universitas Esa Unggul Kampus Bekasi. All Rights Reserved.</p>
-        </div>
-    </footer>
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.slim.min.js"></script>
-    <script src="/assets/js/searchpodcast.js"></script>
-</body>
-
-</html>
+</x-public.layout>

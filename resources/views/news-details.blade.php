@@ -7,10 +7,11 @@
             ['label' => $news['title']],
         ]" />
 
-    {{-- Bar Pil Kategori (Papan 6) --}}
-    <div class="spin-cat-bar">
+    {{-- Section Detail Berita (Full-bleed Sky Blue sesuai Figma 31:1790 & 31:1872) --}}
+    <article class="spin-band spin-band--sky spin-news-detail-band">
         <div class="spin-container">
-            <nav aria-label="Kategori berita" class="spin-cat-bar__nav">
+            {{-- Bar Pil Kategori (Papan 6) --}}
+            <nav aria-label="Kategori berita" class="spin-cat-bar__nav spin-cat-bar__nav--detail">
                 <x-public.category-pill href="/news" :active="false">All</x-public.category-pill>
                 @foreach ($categoryList as $category)
                     <x-public.category-pill href="/news/category/{{ $category }}" :active="($news['category'] ?? '') === $category">
@@ -18,11 +19,7 @@
                     </x-public.category-pill>
                 @endforeach
             </nav>
-        </div>
-    </div>
 
-    <article class="spin-band spin-band--cream">
-        <div class="spin-container">
             <div class="spin-news-detail">
                 {{-- Kolom Kiri: Gambar Berita atau Embed Instagram Reel --}}
                 <div>

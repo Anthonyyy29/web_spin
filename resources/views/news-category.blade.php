@@ -21,7 +21,7 @@
         </div>
     </div>
 
-    <section class="spin-band spin-band--cream">
+    <section class="spin-band spin-band--cream spin-band--flush-top">
         <div class="spin-container">
             @if ($news->isNotEmpty())
                 <div class="spin-grid-3">

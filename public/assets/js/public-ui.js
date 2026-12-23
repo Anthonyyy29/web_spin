@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
     initRadioPlayer();
     initToasts();
     initReadMoreToggles();
+    initCrewModal();
 });
 
 /**
@@ -290,5 +291,116 @@ function initReadMoreToggles() {
             const clamped = target.classList.toggle('spin-clamp-3');
             btn.textContent = clamped ? 'Lihat Selengkapnya' : 'Sembunyikan';
         });
+    });
+}
+
+/**
+ * Pop-up profil lengkap anggota pada halaman Crew.
+ */
+function initCrewModal() {
+    const modal = document.querySelector('[data-crew-modal]');
+    const cards = document.querySelectorAll('[data-crew-card]');
+    if (!modal || cards.length === 0) {
+        return;
+    }
+
+    const closeBtn = modal.querySelector('[data-crew-modal-close]');
+    const imgEl = document.getElementById('crewModalImage');
+    const nameEl = document.getElementById('crewModalName');
+    const roleEl = document.getElementById('crewModalRole');
+    const extraRoleEl = document.getElementById('crewModalExtraRole');
+    const aboutEl = document.getElementById('crewModalAbout');
+    const igLink = document.getElementById('crewModalInstagram');
+    const igEmpty = document.getElementById('crewModalInstagramEmpty');
+    const liLink = document.getElementById('crewModalLinkedin');
+    const liEmpty = document.getElementById('crewModalLinkedinEmpty');
+
+    let lastTrigger = null;
+
+    const openModal = (card) => {
+        lastTrigger = card;
+        const name = card.dataset.crewName || '';
+        const role = card.dataset.crewRole || '';
+        const extraRole = card.dataset.crewExtraRole || '';
+        const about = card.dataset.crewAbout || '';
+        const image = card.dataset.crewImage || '';
+        const instagram = (card.dataset.crewInstagram || '').trim();
+        const linkedin = (card.dataset.crewLinkedin || '').trim();
+
+        if (imgEl) {
+            imgEl.src = image;
+            imgEl.alt = name;
+        }
+        if (nameEl) {
+            nameEl.textContent = name;
+        }
+        if (roleEl) {
+            roleEl.textContent = role;
+        }
+        if (extraRoleEl) {
+            extraRoleEl.textContent = extraRole;
+            extraRoleEl.classList.toggle('is-hidden', extraRole === '');
+        }
+        if (aboutEl) {
+            aboutEl.textContent = about;
+            aboutEl.classList.toggle('is-hidden', about === '');
+        }
+
+        if (igLink && igEmpty) {
+            const hasIg = instagram !== '';
+            igLink.href = hasIg ? instagram : '#';
+            igLink.setAttribute('aria-label', `Instagram ${name}`);
+            igLink.classList.toggle('is-hidden', !hasIg);
+            igEmpty.classList.toggle('is-hidden', hasIg);
+        }
+
+        if (liLink && liEmpty) {
+            const hasLi = linkedin !== '';
+            liLink.href = hasLi ? linkedin : '#';
+            liLink.setAttribute('aria-label', `LinkedIn ${name}`);
+            liLink.classList.toggle('is-hidden', !hasLi);
+            liEmpty.classList.toggle('is-hidden', hasLi);
+        }
+
+        modal.classList.remove('is-hidden');
+        document.body.style.overflow = 'hidden';
+        closeBtn?.focus();
+    };
+
+    const closeModal = () => {
+        if (modal.classList.contains('is-hidden')) {
+            return;
+        }
+        modal.classList.add('is-hidden');
+        document.body.style.overflow = '';
+        lastTrigger?.focus();
+    };
+
+    cards.forEach((card) => {
+        card.querySelectorAll('a').forEach((link) => {
+            link.addEventListener('click', (event) => event.stopPropagation());
+        });
+
+        card.addEventListener('click', () => openModal(card));
+        card.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                openModal(card);
+            }
+        });
+    });
+
+    closeBtn?.addEventListener('click', closeModal);
+
+    modal.addEventListener('click', (event) => {
+        if (event.target === modal) {
+            closeModal();
+        }
+    });
+
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape') {
+            closeModal();
+        }
     });
 }

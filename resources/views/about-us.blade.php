@@ -126,7 +126,7 @@
                         </div>
 
                         <div>
-                            <x-public.pill type="submit" tone="maroon" size="l" class="spin-pill--full-mobile">
+                            <x-public.pill type="submit" tone="maroon" size="l">
                                 Send
                             </x-public.pill>
                         </div>

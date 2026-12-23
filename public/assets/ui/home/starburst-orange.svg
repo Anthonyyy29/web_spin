@@ -1,0 +1,12 @@
+<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="114.127" height="120" viewBox="0 0 114.127 120" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g id="Starburst orange">
+<use xlink:href="#stroke0_0_13" fill="#C94F00"/>
+<mask id="stroke1_0_13" fill="white">
+<use xlink:href="#stroke0_0_13"/>
+</mask>
+<path d="M57.0634 0L66.3339 31.4683L92.3305 11.459L81.3339 42.3664L114.127 41.459L87.0634 60L114.127 78.541L81.3339 77.6336L92.3305 108.541L66.3339 88.5317L57.0634 120L47.7929 88.5317L21.7963 108.541L32.7929 77.6336L0 78.541L27.0634 60L0 41.459L32.7929 42.3664L21.7963 11.459L47.7929 31.4683L57.0634 0Z" stroke-width="4" stroke-linejoin="round" stroke="#C94F00" mask="url(#stroke1_0_13)"/>
+</g>
+<defs>
+<path id="stroke0_0_13" d="M57.0634 0L66.3339 31.4683L92.3305 11.459L81.3339 42.3664L114.127 41.459L87.0634 60L114.127 78.541L81.3339 77.6336L92.3305 108.541L66.3339 88.5317L57.0634 120L47.7929 88.5317L21.7963 108.541L32.7929 77.6336L0 78.541L27.0634 60L0 41.459L32.7929 42.3664L21.7963 11.459L47.7929 31.4683L57.0634 0Z"/>
+</defs>
+</svg>

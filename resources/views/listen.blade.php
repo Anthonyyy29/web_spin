@@ -25,7 +25,7 @@
     @endif
 
     {{-- Section: Last Podcast / Hasil Pencarian (Full-bleed Yellow) --}}
-    <section class="spin-band spin-band--yellow">
+    <section class="spin-band spin-band--yellow {{ $search_mode === 'podcast' ? 'spin-band--flush-top' : '' }}">
         <div class="spin-container">
             <div class="spin-section__header">
                 <div>
