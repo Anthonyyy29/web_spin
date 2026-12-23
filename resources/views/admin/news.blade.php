@@ -70,7 +70,7 @@
     <!--begin::Row-->
     <div class="row g-4">
         <div class="col-12 text-end mb-3">
-            <button onclick="changeTitle('Create News',true)" class="btn btn-success edit-News">Create new News</button>
+            <button type="button" id="createNewsBtn" onclick="changeTitle('Create News', true)" class="btn btn-success">Create new News</button>
         </div>
         <div class="col-12">
             <div class="callout callout-info">
@@ -80,7 +80,7 @@
 
         <div class="row justify-content-start mt-4">
             <div class="col-4">
-                <select class="form-select" onchange="location = 'news/filter/' + this.value;">
+                <select class="form-select" onchange="location = '/dashboard/news/filter/' + encodeURIComponent(this.value);">
                     <option value="All" {{ ($activefilter === 'All') ? 'selected' : '' }}>All</option>
                     @foreach ($categoryList as $category)
                         <option value="{{ $category }}" {{ ($activefilter === $category) ? 'selected' : '' }}>
@@ -124,21 +124,40 @@
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
+        const modalElement = document.getElementById("editNewsModal");
+        const formElement = document.getElementById("editNewsForm");
+
+        document.getElementById("createNewsBtn")?.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            formElement.classList.remove("was-validated");
+            document.getElementById("NewsId").value = "";
+            document.getElementById("NewsTitle").value = "";
+            document.getElementById("NewsDescription").value = "";
+            document.getElementById("NewsCategory").selectedIndex = 0;
+            document.getElementById("NewsVideo").value = "";
+            document.getElementById("NewsImage").value = "";
+            document.getElementById("previewImage").src = "";
+
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        });
+
         document.querySelectorAll(".edit-News").forEach(button => {
             button.addEventListener("click", function(event) {
                 event.preventDefault();
 
-                document.getElementById("NewsId").value = this.getAttribute("data-id");
-                document.getElementById("NewsTitle").value = this.getAttribute("data-title");
-                document.getElementById("NewsDescription").value = this.getAttribute("data-description");
-                document.getElementById("NewsCategory").value = this.getAttribute("data-category");
-                document.getElementById("NewsVideo").value = this.getAttribute("data-video");
+                formElement.classList.remove("was-validated");
+                document.getElementById("NewsId").value = this.getAttribute("data-id") || "";
+                document.getElementById("NewsTitle").value = this.getAttribute("data-title") || "";
+                document.getElementById("NewsDescription").value = this.getAttribute("data-description") || "";
+                document.getElementById("NewsCategory").value = this.getAttribute("data-category") || "";
+                document.getElementById("NewsVideo").value = this.getAttribute("data-video") || "";
+                document.getElementById("NewsImage").value = "";
 
-                let imageSrc = "/assets/uploads/" + this.getAttribute("data-image");
-                document.getElementById("previewImage").src = imageSrc;
+                const imageName = this.getAttribute("data-image");
+                document.getElementById("previewImage").src = imageName ? "/assets/uploads/" + imageName : "";
 
-                let modal = new bootstrap.Modal(document.getElementById("editNewsModal"));
-                modal.show();
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
             });
         });
 

@@ -315,12 +315,12 @@
             });
         </script>
     @endif
-    @if (session('error'))
+    @if (session('error') || (isset($errors) && $errors->any()))
         <script>
             Swal.fire({
                 icon: "error",
                 title: "Error!",
-                text: @json(session('error')),
+                text: @json(session('error') ?? $errors->first()),
                 showConfirmButton: false,
                 timer: 2000
             });

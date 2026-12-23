@@ -20,6 +20,10 @@ class PreventRapidPosts
             $last = $request->session()->get('saveProgress');
 
             if ($last !== null && $now - $last < 1000) {
+                if ($request->expectsJson()) {
+                    return response()->json(['status' => 'error', 'message' => 'Too many actions'], 429);
+                }
+
                 return back()->with('error', 'Too many actions');
             }
 

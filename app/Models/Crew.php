@@ -59,12 +59,17 @@ class Crew extends Model
     {
         $roles = array_keys(self::ROLES);
 
-        return static::query()
-            ->when($limit > 0, fn ($query) => $query->limit($limit))
+        $sorted = static::query()
             ->get()
             ->filter(fn (self $crew): bool => in_array($crew->role, $roles, true))
             ->sortBy(fn (self $crew): int => array_search($crew->role, $roles, true))
             ->values();
+
+        if ($limit > 0) {
+            return $sorted->take($limit)->values();
+        }
+
+        return $sorted;
     }
 
     /**

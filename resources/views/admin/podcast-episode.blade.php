@@ -69,7 +69,7 @@
 
         <div class="col-12 d-flex justify-content-between mb-3">
             <a href="/dashboard/podcast/open/{{ $id_content }}" class="btn btn-primary">Back to Podcast</a>
-            <button onclick="changeTitle('Create Episode',true)" class="btn btn-success edit-episode">Create new Episode</button>
+            <button type="button" id="createEpisodeBtn" onclick="changeTitle('Create Episode', true)" class="btn btn-success">Create new Episode</button>
         </div>
 
 
@@ -102,28 +102,43 @@
                         </div>
                     </div>
                 </div>
-
             </div>
-    </div>
-@endforeach
+        @endforeach
 
-<div class="col-12">
-    {{ $pager->links() }}
+        <div class="col-12">
+            {{ $pager->links() }}
+        </div>
+    </div>
 </div>
 
 <script>
     document.addEventListener("DOMContentLoaded", function() {
+        const modalElement = document.getElementById("editEpisodeModal");
+        const formElement = document.getElementById("editEpisodeForm");
+
+        document.getElementById("createEpisodeBtn")?.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            formElement.classList.remove("was-validated");
+            document.getElementById("EpisodeId").value = "";
+            document.getElementById("EpisodeTitle").value = "";
+            document.getElementById("EpisodeDescription").value = "";
+            document.getElementById("EpisodeAudio").value = "";
+
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        });
+
         document.querySelectorAll(".edit-episode").forEach(button => {
             button.addEventListener("click", function(event) {
                 event.preventDefault();
 
-                document.getElementById("EpisodeId").value = this.getAttribute("data-id");
-                document.getElementById("EpisodeTitle").value = this.getAttribute("data-title");
-                document.getElementById("EpisodeDescription").value = this.getAttribute("data-description");
-                document.getElementById("EpisodeAudio").value = this.getAttribute("data-audio");
+                formElement.classList.remove("was-validated");
+                document.getElementById("EpisodeId").value = this.getAttribute("data-id") || "";
+                document.getElementById("EpisodeTitle").value = this.getAttribute("data-title") || "";
+                document.getElementById("EpisodeDescription").value = this.getAttribute("data-description") || "";
+                document.getElementById("EpisodeAudio").value = this.getAttribute("data-audio") || "";
 
-                let modal = new bootstrap.Modal(document.getElementById("editEpisodeModal"));
-                modal.show();
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
             });
         });
     });
@@ -132,29 +147,9 @@
 <script>
     function changeTitle(newTitle, isCreate) {
         let titleField = document.getElementById("modalTitle");
-        let input = document.getElementById("EpisodeImage");
 
         if (titleField) {
             titleField.innerText = newTitle;
-        }
-
-        if (input) {
-            let invalidFeedback = input.nextElementSibling;
-
-            if (isCreate) {
-                input.setAttribute("required", "required");
-
-            } else {
-                input.removeAttribute("required");
-            }
-
-            if (invalidFeedback && invalidFeedback.classList.contains("invalid-feedback")) {
-                invalidFeedback.style.display = isCreate ? "" : "none";
-            }
-
-            if (!isCreate) {
-                input.classList.remove("is-invalid");
-            }
         }
     }
 

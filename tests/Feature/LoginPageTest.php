@@ -11,7 +11,25 @@ test('tamu melihat form login', function () {
         ->assertSee('name="username"', false)
         ->assertSee('name="password"', false)
         ->assertSee('name="_token"', false)
-        ->assertSee('assets/css/login.css', false);
+        ->assertSee('assets/css/spin.css', false);
+});
+
+test('halaman login mandiri: tanpa navbar dan footer, dengan judul dan subteks Figma', function () {
+    // Keputusan Figma 36:240: login berdiri sendiri (menggantikan asersi lama navbar tanpa aria-current).
+    $this->get('/login')->assertOk()
+        ->assertDontSee('<nav', false)
+        ->assertDontSee('spin-nav', false)
+        ->assertDontSee('<footer', false)
+        ->assertSee('assets/css/pages/login.css', false)
+        ->assertSee('Masuk untuk mengelola Spin The Radio FM')
+        ->assertSee('<h1 id="login-title" class="login-card__title">Login</h1>', false)
+        ->assertSee('href="'.url('/').'"', false);
+});
+
+test('halaman login memuat tombol submit dan tautan Return Home', function () {
+    $this->get('/login')->assertOk()
+        ->assertSee('type="submit"', false)
+        ->assertSee('Return Home');
 });
 
 test('pesan kilat tampil dan di-escape', function () {

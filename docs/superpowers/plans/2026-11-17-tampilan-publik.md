@@ -245,12 +245,14 @@ git commit -m "feat: layout publik bersama, komponen, dan spin.css"
 
 Perbarui centang saat task selesai; satu baris catatan bila ada keputusan yang menyimpang.
 
-- [ ] Task 1 Fondasi
-- [ ] Task 2 Home
-- [ ] Task 3 Crew
-- [ ] Task 4 Listen
-- [ ] Task 5 Segmen
-- [ ] Task 6 News
-- [ ] Task 7 About
-- [ ] Task 8 Login
-- [ ] Task 9 Pembersihan dan verifikasi
+- [x] Task 1 Fondasi
+- [x] Task 2 Home
+- [x] Task 3 Crew
+- [x] Task 4 Listen
+- [x] Task 5 Segmen
+- [x] Task 6 News
+- [x] Task 7 About
+- [x] Task 8 Login
+- [x] Task 9 Pembersihan dan verifikasi
+
+Catatan penyimpangan: `episode-readmore.js` dibuat di Task 4 (bukan Task 5); embed News memakai kolom `video` (kolom `instagram_link` tidak ada); Owl lokal 2.3.4 dipakai ulang di About; task dijalankan berurutan, bukan paralel.

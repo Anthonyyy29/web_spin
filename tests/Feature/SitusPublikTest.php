@@ -67,3 +67,13 @@ test('about us menampilkan sponsor dan mengirim pesan kontak', function () {
         ->assertRedirect('/aboutus')->assertSessionHas('success');
     $this->post('/aboutus/sendmail', ['name' => 'B'])->assertSessionHasErrors(['name', 'email', 'subject', 'message']);
 });
+
+test('navbar menaruh kolom cari sebelum daftar tautan agar urutan Tab sama dengan tampilan mobile', function () {
+    $this->get('/home')
+        ->assertOk()
+        ->assertSeeInOrder(['id="searchInput"', 'class="navbar-nav spin-nav__links']);
+});
+
+test('film strip home memakai teks sesuai Figma', function () {
+    $this->get('/home')->assertOk()->assertSee('ON AIR &middot; PODCAST &middot; NEWS &middot; CREW', false);
+});

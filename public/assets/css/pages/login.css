@@ -1,0 +1,84 @@
+/* Login: halaman mandiri (tanpa navbar/footer), pita maroon 8px, kartu krem sempit */
+.login-body { border-top: 8px solid var(--maroon); min-height: 100vh; }
+.login-page {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 6rem 1rem 2.5rem;
+}
+.login-card {
+    width: 100%;
+    max-width: 440px;
+    padding: 40px;
+    border: 2px solid var(--ink);
+    border-radius: 16px;
+    background: var(--cream);
+    color: var(--ink);
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.login-card__logo { width: 220px; height: 150px; margin: 0 auto; border-radius: 12px; flex: none; }
+/* Figma 36:245: judul + subjudul dalam satu blok berjarak 4 */
+.login-card__heading { display: flex; flex-direction: column; gap: 4px; }
+.login-card__title {
+    margin: 0;
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 1.75rem;
+    line-height: 1.5;
+    text-align: center;
+    color: var(--maroon);
+}
+.login-card__subtitle { margin: 0; text-align: center; font-size: .875rem; font-weight: 500; line-height: 1.5; }
+/* Figma 36:248: form 356 dengan jarak 16 antar baris */
+.login-card form { display: flex; flex-direction: column; gap: 16px; }
+
+/* Figma 36:249: tiap grup 85 px = label 20 + 6 + kolom 51 + 8 bawah */
+.login-form__group { display: flex; flex-direction: column; gap: 6px; margin: 0; padding-bottom: 8px; }
+.login-card label { display: block; font-size: .8125rem; font-weight: 800; line-height: 20px; letter-spacing: 0; }
+.login-card input[type="text"],
+.login-card input[type="password"] {
+    display: block;
+    width: 100%;
+    min-height: 51px;
+    padding: 12px 16px;
+    border: 3px solid var(--ink);
+    border-radius: 14px;
+    background: var(--cream);
+    color: var(--ink);
+    font: inherit;
+    font-size: .875rem;
+}
+.login-card input[type="text"]:focus-visible,
+.login-card input[type="password"]:focus-visible {
+    outline: none;
+    border-color: var(--maroon);
+    box-shadow: 0 0 0 4px var(--pink);
+}
+.login-form__submit { width: 100%; margin: 0; }
+.login-form__home { margin: 0; text-align: center; font-size: .875rem; font-weight: 500; line-height: 21px; }
+.login-form__home a {
+    position: relative;
+    display: inline;
+    line-height: inherit;
+    padding: 0;
+    font-weight: 500;
+    text-decoration: underline;
+    color: var(--maroon);
+}
+/* Target sentuh 44px tanpa menambah tinggi kartu */
+@media (max-width: 575.98px) {
+    .login-form__home a::after { content: ""; position: absolute; inset: -12px -8px; }
+}
+.login-form__home a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.login-copy { margin: 1.25rem 0 0; font-size: .75rem; text-align: center; }
+
+@media (max-width: 575.98px) {
+    .login-body { border-top-width: 8px; }
+    .login-page { padding: 4.9rem 16px 2rem; }
+    .login-card { padding: 32px 24px; }
+    .login-card__logo { width: 220px; height: 150px; }
+    .login-card__subtitle { font-size: .875rem; }
+    .login-card label { font-size: .8125rem; }
+}

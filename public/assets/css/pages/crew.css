@@ -1,0 +1,27 @@
+/* Crew: grid kartu sesuai Figma 31:900 (4 kolom, jarak 24/32) dan 31:1180 (2 kolom, jarak 12/16) */
+.crew-page { padding: 64px 0; }
+.crew-page__wrap { width: min(1312px, 100% - 128px); margin-inline: auto; }
+.crew-page__grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 32px 24px;
+}
+.crew-page__empty {
+    margin: 0;
+    padding: 80px 0;
+    text-align: center;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+@media (max-width: 991.98px) {
+    .crew-page__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+    .crew-page { padding: 32px 0; }
+    .crew-page__wrap { width: calc(100% - 32px); }
+    .crew-page__grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px 12px; }
+    .crew-page__grid .crew-card { aspect-ratio: 173 / 291; }
+    .crew-page__empty { padding: 48px 0; }
+}

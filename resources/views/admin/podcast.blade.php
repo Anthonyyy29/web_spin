@@ -62,7 +62,7 @@
     <!--begin::Row-->
     <div class="row g-4">
         <div class="col-12 text-end mb-3">
-            <button onclick="changeTitle('Create Podcast',true)" class="btn btn-success edit-podcast">Create new podcast</button>
+            <button type="button" id="createPodcastBtn" onclick="changeTitle('Create Podcast', true)" class="btn btn-success">Create new podcast</button>
         </div>
         <div class="col-12">
             <div class="callout callout-info">
@@ -120,21 +120,40 @@
             }
         @endif
 
+        const modalElement = document.getElementById("editPodcastModal");
+        const formElement = document.getElementById("editPodcastForm");
+
+        document.getElementById("createPodcastBtn")?.addEventListener("click", function(event) {
+            event.preventDefault();
+
+            formElement.classList.remove("was-validated");
+            document.getElementById("podcastId").value = "";
+            document.getElementById("podcastTitle").value = "";
+            document.getElementById("podcastDescription").value = "";
+            document.getElementById("podcastImage").value = "";
+            document.getElementById("podcastJamMulai").value = "";
+            document.getElementById("podcastJamSelesai").value = "";
+            document.getElementById("previewImage").src = "";
+
+            bootstrap.Modal.getOrCreateInstance(modalElement).show();
+        });
+
         document.querySelectorAll(".edit-podcast").forEach(button => {
             button.addEventListener("click", function(event) {
                 event.preventDefault();
 
-                document.getElementById("podcastId").value = this.getAttribute("data-id");
-                document.getElementById("podcastTitle").value = this.getAttribute("data-title");
-                document.getElementById("podcastDescription").value = this.getAttribute("data-description");
+                formElement.classList.remove("was-validated");
+                document.getElementById("podcastId").value = this.getAttribute("data-id") || "";
+                document.getElementById("podcastTitle").value = this.getAttribute("data-title") || "";
+                document.getElementById("podcastDescription").value = this.getAttribute("data-description") || "";
+                document.getElementById("podcastImage").value = "";
                 document.getElementById("podcastJamMulai").value = this.getAttribute("data-jam-mulai") || "";
                 document.getElementById("podcastJamSelesai").value = this.getAttribute("data-jam-selesai") || "";
 
-                let imageSrc = "/assets/uploads/" + this.getAttribute("data-image");
-                document.getElementById("previewImage").src = imageSrc;
+                const imageName = this.getAttribute("data-image");
+                document.getElementById("previewImage").src = imageName ? "/assets/uploads/" + imageName : "";
 
-                let modal = new bootstrap.Modal(document.getElementById("editPodcastModal"));
-                modal.show();
+                bootstrap.Modal.getOrCreateInstance(modalElement).show();
             });
         });
 

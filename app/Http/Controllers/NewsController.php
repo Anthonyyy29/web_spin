@@ -12,7 +12,6 @@ class NewsController extends Controller
     {
         return view('news', [
             'categoryList' => News::CATEGORIES,
-            'news' => $this->present(News::all()),
             'top_news' => $this->present(News::latest()->limit(5)->get()),
             'categorized_news' => collect(News::CATEGORIES)->mapWithKeys(
                 fn (string $category): array => [$category => $this->present(News::where('category', $category)->latest()->limit(3)->get())],
