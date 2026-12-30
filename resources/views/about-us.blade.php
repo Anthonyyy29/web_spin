@@ -7,7 +7,7 @@
     @include('partials.about-us-maintenance')
 
     {{-- Section 2: Find Us & Reach Out (Full-bleed Pink) --}}
-    <section class="spin-band spin-band--pink">
+    <section id="contact-us" class="spin-band spin-band--pink">
         <div class="spin-container">
             <div class="spin-section__header">
                 <x-public.sticker text="FIND US & REACH OUT" tone="yellow" size="m" tag="h2" />
