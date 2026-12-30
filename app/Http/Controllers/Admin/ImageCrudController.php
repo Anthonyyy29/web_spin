@@ -58,7 +58,7 @@ abstract class ImageCrudController extends Controller
 
         $validator = Validator::make($request->all(), [
             ...$this->fieldRules(),
-            'image' => [$id ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png', 'max:'.$this->maxImageKb],
+            'image' => [$id ? 'nullable' : 'required', 'image', 'mimes:jpg,jpeg,png,webp', 'max:'.$this->maxImageKb],
         ]);
 
         if ($validator->fails()) {

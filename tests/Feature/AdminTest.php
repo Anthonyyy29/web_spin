@@ -18,7 +18,7 @@ function masukSebagai(string $role): void
 }
 
 afterEach(function () {
-    foreach (glob(public_path('assets/uploads/{,crew/,program/,news/,sponsor/}*_*.png'), GLOB_BRACE) ?: [] as $berkas) {
+    foreach (glob(public_path('assets/uploads/{,crew/,program/,news/,sponsor/}*_*.{png,jpg,jpeg,webp}'), GLOB_BRACE) ?: [] as $berkas) {
         if (filemtime($berkas) > time() - 120) {
             @unlink($berkas);
         }
@@ -55,6 +55,35 @@ test('crew: simpan dengan gambar, ubah, filter, dan hapus tercatat di audit log'
     expect(Crew::count())->toBe(0)
         ->and(public_path('assets/uploads/'.$crew->image))->not->toBeFile()
         ->and(AuditLog::pluck('action')->all())->toBe(['CREATE', 'UPDATE', 'DELETE']);
+});
+
+test('crew: simpan dan perbarui foto berformat webp berhasil', function () {
+    masukSebagai('admin');
+
+    $this->post('/dashboard/crew/save', [
+        'name' => 'Rina',
+        'role' => 'Announcer',
+        'image' => UploadedFile::fake()->image('rina.webp'),
+    ])->assertSessionHas('success', 'Data berhasil disimpan.');
+
+    $crew = Crew::firstOrFail();
+    expect($crew->image)->toEndWith('.webp')
+        ->and(public_path('assets/uploads/'.$crew->image))->toBeFile();
+
+    $oldImage = $crew->image;
+    $this->travel(2)->seconds();
+    $this->post('/dashboard/crew/save', [
+        'id' => $crew->id,
+        'name' => 'Rina',
+        'role' => 'Announcer',
+        'image' => UploadedFile::fake()->image('rina-baru.webp'),
+    ])->assertSessionHas('success', 'Data berhasil disimpan.');
+
+    $crew->refresh();
+    expect($crew->image)->toEndWith('.webp')
+        ->and($crew->image)->not->toBe($oldImage)
+        ->and(public_path('assets/uploads/'.$oldImage))->not->toBeFile()
+        ->and(public_path('assets/uploads/'.$crew->image))->toBeFile();
 });
 
 test('simpan menolak gambar salah dan jabatan di luar daftar', function () {

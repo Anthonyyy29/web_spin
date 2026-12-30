@@ -21,7 +21,7 @@
 
                     <div class="mb-3">
                         <label for="CrewImage" class="form-label">Crew Image</label>
-                        <p class="text-primary" style="font-size: smaller; font-style:italic">Max 1mb, jpg/jpeg only, 512x512</p>
+                        <p class="text-primary" style="font-size: smaller; font-style:italic">Max 2MB, jpg/jpeg/png/webp</p>
                         <input type="file" class="form-control" id="CrewImage" name="image" accept="image/*" required>
                         <div class="invalid-feedback">Please upload a file.</div>
                     </div>
