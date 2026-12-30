@@ -55,7 +55,7 @@
             <div>
                 <h2 class="spin-footer__heading">Contact</h2>
                 <ul class="spin-footer__list">
-                    <li>+62 812-1975-2441</li>
+                    <li>+62 812-1975-2441 (Nayla)</li>
                     <li>+62 896-2433-2623 (Najla)</li>
                     <li>
                         <a href="mailto:publicrelations.strfm@gmail.com">publicrelations.strfm@gmail.com</a>
