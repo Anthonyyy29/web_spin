@@ -66,7 +66,7 @@ class PodcastController extends ImageCrudController
 
     public function openEpisode(int $contentId): View
     {
-        $episodes = Episode::where('id_content', $contentId)->latest()->paginate(3, pageName: 'episodepage');
+        $episodes = Episode::where('id_content', $contentId)->orderByDesc('id')->paginate(3, pageName: 'episodepage');
 
         return view('admin.podcast-episode', [
             'navmenu' => 'Episode',
@@ -99,6 +99,7 @@ class PodcastController extends ImageCrudController
             'title' => ['required', 'max:255'],
             'description' => ['required'],
             'audio' => ['required'],
+            'published_at' => $isApi ? ['nullable', 'date'] : ['required', 'date'],
         ]);
 
         if ($validator->fails()) {

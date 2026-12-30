@@ -30,6 +30,12 @@
                     </div>
 
                     <div class="mb-3">
+                        <label for="EpisodePublishedAt" class="form-label">Tanggal Upload Spotify</label>
+                        <input type="date" class="form-control" id="EpisodePublishedAt" name="published_at" required>
+                        <div class="invalid-feedback">Please enter the upload date.</div>
+                    </div>
+
+                    <div class="mb-3">
                         <label for="EpisodeDescription" class="form-label">Description</label>
                         <textarea class="form-control" id="EpisodeDescription" name="description" rows="3" required></textarea>
                         <div class="invalid-feedback">Please enter your description.</div>
@@ -87,6 +93,14 @@
                             allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
                             style="width: 100%; height: 200px; border-radius: 8px; border: none;"></iframe>
 
+                        <div class="mb-2">
+                            @if ($episode->published_at)
+                                <span class="badge text-bg-success">Tanggal Upload: {{ $episode->published_at->format('Y-m-d') }}</span>
+                            @else
+                                <span class="badge text-bg-warning text-dark">Tanggal Upload: Belum diisi</span>
+                            @endif
+                        </div>
+
                         <p class="card-text">{{ $episode['description'] }}</p>
                     </div>
                     <div class="card-footer">
@@ -95,7 +109,8 @@
                                 data-id="{{ $episode['id'] }}"
                                 data-title='{{ $episode['title'] }}'
                                 data-description="{{ $episode['description'] }}"
-                                data-audio="{{ $episode['audio'] }}">
+                                data-audio="{{ $episode['audio'] }}"
+                                data-published-at="{{ $episode->published_at?->format('Y-m-d') ?? '' }}">
                                 Edit
                             </button>
                             <button onclick="deleteConfirmation({{ $episode['id'] }})" class="btn btn-danger mx-1">Delete</button>
@@ -124,6 +139,7 @@
             document.getElementById("EpisodeTitle").value = "";
             document.getElementById("EpisodeDescription").value = "";
             document.getElementById("EpisodeAudio").value = "";
+            document.getElementById("EpisodePublishedAt").value = "";
 
             bootstrap.Modal.getOrCreateInstance(modalElement).show();
         });
@@ -137,6 +153,7 @@
                 document.getElementById("EpisodeTitle").value = this.getAttribute("data-title") || "";
                 document.getElementById("EpisodeDescription").value = this.getAttribute("data-description") || "";
                 document.getElementById("EpisodeAudio").value = this.getAttribute("data-audio") || "";
+                document.getElementById("EpisodePublishedAt").value = this.getAttribute("data-published-at") || "";
 
                 bootstrap.Modal.getOrCreateInstance(modalElement).show();
             });

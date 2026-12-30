@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Content;
 use App\Models\Episode;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -14,7 +15,11 @@ class ListenController extends Controller
 {
     public function index(): View
     {
-        return $this->listing(Content::withCount('episodes')->get(), Episode::latest()->limit(4)->get(), '');
+        $contents = Content::withCount([
+            'episodes' => fn (Builder $query): Builder => $query->published(),
+        ])->get();
+
+        return $this->listing($contents, Episode::published()->latestPublished()->limit(4)->get(), '');
     }
 
     /**
@@ -28,7 +33,10 @@ class ListenController extends Controller
             return redirect('/listen');
         }
 
-        $episodes = Episode::where('title', 'like', '%'.$query.'%')->get();
+        $episodes = Episode::published()
+            ->where('title', 'like', '%'.$query.'%')
+            ->latestPublished()
+            ->get();
 
         if ($episodes->isEmpty()) {
             return redirect('/listen')->with('error', 'Podcast not found');
@@ -41,7 +49,7 @@ class ListenController extends Controller
     {
         return view('listen-segment', [
             'content' => $content,
-            'episodes' => $content->episodes()->orderByDesc('id')->get(),
+            'episodes' => $content->episodes()->published()->latestPublished()->get(),
         ]);
     }
 
@@ -53,7 +61,7 @@ class ListenController extends Controller
         $segments = Content::pluck('title', 'id');
         $grouped = [];
 
-        foreach (Episode::all() as $episode) {
+        foreach (Episode::published()->latestPublished()->get() as $episode) {
             $grouped[$segments[$episode->id_content] ?? ''][] = [
                 'label' => $episode->title,
                 'url' => 'listen/search?query='.$episode->title,

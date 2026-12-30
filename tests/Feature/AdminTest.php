@@ -149,7 +149,7 @@ test('news mengubah tautan reel jadi id dan podcast menyimpan episode dengan emb
     $content = Content::factory()->create();
     $this->travel(2)->seconds();
     $this->post('/dashboard/podcast/episode/save', [
-        'id_content' => $content->id, 'title' => 'Eps', 'description' => 'Deskripsi', 'audio' => 'https://open.spotify.com/episode/ABC123?si=x',
+        'id_content' => $content->id, 'title' => 'Eps', 'description' => 'Deskripsi', 'audio' => 'https://open.spotify.com/episode/ABC123?si=x', 'published_at' => '2026-12-01',
     ])->assertSessionHas('success');
     expect(Episode::firstOrFail()->audio)->toBe('https://open.spotify.com/embed/episode/ABC123');
 

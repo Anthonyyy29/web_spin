@@ -74,6 +74,7 @@ test('simpan episode menolak tautan spotify tanpa id episode di dashboard dan ap
         'title' => 'Episode Salah',
         'description' => 'Deskripsi',
         'audio' => 'https://open.spotify.com/show/invalid-only-show',
+        'published_at' => '2026-12-01',
     ])->assertSessionHas('error', 'Tautan episode Spotify tidak valid.');
 
     $this->postJson('/api/uploadpodcast', [
