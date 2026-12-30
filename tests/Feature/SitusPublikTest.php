@@ -58,9 +58,13 @@ test('deskripsi berita dipotong per jumlah kata', function () {
         ->and(News::extractInstagramReelId('https://contoh.com'))->toBeNull();
 });
 
-test('about us menampilkan sponsor dan mengirim pesan kontak', function () {
+test('about us menampilkan under maintenance di bagian atas, sponsor, dan mengirim pesan kontak', function () {
     Sponsor::factory()->create(['image' => 'logo-sponsor.png']);
-    $this->get('/aboutus')->assertSee('logo-sponsor.png');
+    $this->get('/aboutus')
+        ->assertOk()
+        ->assertSee('UNDER MAINTENANCE')
+        ->assertSee('FIND US & REACH OUT')
+        ->assertSee('logo-sponsor.png');
 
     Mail::fake();
     $this->post('/aboutus/sendmail', ['name' => 'Budi', 'email' => 'budi@contoh.id', 'subject' => 'Halo', 'message' => 'Pesan uji'])

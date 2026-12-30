@@ -2873,6 +2873,35 @@ textarea.spin-field__control {
 /* ==========================================================================
    About Us Page (Kabinet Sonavara, Map & Contact, Sponsors Marquee)
    ========================================================================== */
+.spin-maintenance-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.25rem;
+    padding: 3.5rem 1.75rem;
+    text-align: center;
+    border: 3px solid var(--spin-ink);
+    border-radius: 0.875rem; /* 14px */
+    background-color: var(--spin-cream);
+    box-shadow: var(--shadow-66);
+}
+
+@media (min-width: 768px) {
+    .spin-maintenance-card {
+        padding: 4.5rem 3rem;
+    }
+}
+
+.spin-maintenance-card__text {
+    margin: 0;
+    max-width: 38rem;
+    font-size: 1rem;
+    font-weight: 500;
+    line-height: 1.65;
+    color: var(--spin-ink);
+}
+
 .spin-about-card {
     display: grid;
     grid-template-columns: 1fr;
