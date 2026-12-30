@@ -61,6 +61,8 @@ Route::prefix('dashboard')->middleware(['auth', 'actioncheck'])->group(function 
         Route::prefix('crew')->group(function () {
             Route::get('/', [AdminCrewController::class, 'index']);
             Route::post('save', [AdminCrewController::class, 'save']);
+            Route::get('bulk-template', [AdminCrewController::class, 'downloadBulkTemplate']);
+            Route::post('bulk-update', [AdminCrewController::class, 'bulkUpdate']);
             Route::get('delete/{id}', [AdminCrewController::class, 'delete']);
             Route::get('filter/{role}', [AdminCrewController::class, 'filter']);
         });

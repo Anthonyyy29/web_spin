@@ -77,18 +77,74 @@
     </div>
 </div>
 
+<div class="modal fade" id="bulkUpdateCrewModal" tabindex="-1" aria-labelledby="bulkUpdateCrewModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h4 class="modal-title" id="bulkUpdateCrewModalLabel">Bulk Update Crew</h4>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+            </div>
+            <form class="needs-validation" novalidate method="post" action="/dashboard/crew/bulk-update" enctype="multipart/form-data">
+                @csrf
+                <div class="modal-body">
+                    <ol class="ps-3 mb-3">
+                        <li class="mb-2">
+                            Download template Excel berisi seluruh data crew saat ini:
+                            <div class="mt-2">
+                                <a href="/dashboard/crew/bulk-template" class="btn btn-outline-primary btn-sm">
+                                    Download Template (.xlsx)
+                                </a>
+                            </div>
+                        </li>
+                        <li class="mb-2">
+                            Isi atau ubah kolom <code>name</code>, <code>role</code>, <code>extra_role</code>, <code>about</code>, <code>instagram_link</code>, dan <code>linkedin_link</code>. Jangan ubah kolom <code>id</code>. Lihat sheet <strong>Daftar Role</strong> untuk daftar jabatan yang valid.
+                        </li>
+                        <li>
+                            Unggah kembali file <code>.xlsx</code> yang sudah diisi di bawah ini.
+                        </li>
+                    </ol>
+
+                    <div class="mb-2">
+                        <label for="bulkCrewFile" class="form-label">File Template (.xlsx)</label>
+                        <input type="file" class="form-control" id="bulkCrewFile" name="file" accept=".xlsx,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" required>
+                        <div class="invalid-feedback">Pilih file .xlsx terlebih dahulu.</div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" data-bs-dismiss="modal">Close</button>
+                    <button type="submit" class="btn btn-primary">Upload &amp; Update</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
 <!--begin::Container-->
 <div class="container-fluid">
     <!--begin::Row-->
     <div class="row g-4">
         <div class="col-12 text-end mb-3">
+            <button type="button" class="btn btn-primary me-2" data-bs-toggle="modal" data-bs-target="#bulkUpdateCrewModal">Bulk Update</button>
             <button type="button" id="createCrewBtn" onclick="changeTitle('Create Crew', true)" class="btn btn-success">Create new Crew</button>
         </div>
         <div class="col-12">
             <div class="callout callout-info">
-                Use the Create new crew to upload your crew with accurate information.
+                Use the Create new crew to upload your crew with accurate information, or use Bulk Update to edit multiple crew profiles via Excel.
             </div>
         </div>
+        @if (session('bulk_errors'))
+            <div class="col-12">
+                <div class="alert alert-danger alert-dismissible fade show mb-0" role="alert">
+                    <strong>Bulk update dibatalkan. Perbaiki baris berikut lalu unggah ulang:</strong>
+                    <ul class="mb-0 mt-2">
+                        @foreach (session('bulk_errors') as $bulkError)
+                            <li>{{ $bulkError }}</li>
+                        @endforeach
+                    </ul>
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            </div>
+        @endif
         <div class="row justify-content-start mt-4">
             <div class="col-4">
                 <select class="form-select" onchange="location = '/dashboard/crew/filter/' + encodeURIComponent(this.value);">
